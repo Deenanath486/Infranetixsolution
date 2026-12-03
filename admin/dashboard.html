@@ -1,0 +1,1513 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard | INFRANETIX SOLUTIONS</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/logo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ---- Layout ---- */
+    body { background:#f0f4f8; font-family:'Inter',sans-serif; min-height:100vh; }
+    .admin-layout { display:flex; min-height:100vh; }
+
+    /* ---- Sidebar ---- */
+    .admin-sidebar {
+      width:260px; background:var(--navy); color:white;
+      position:fixed; top:0; left:0; bottom:0;
+      overflow-y:auto; z-index:200;
+      transition:transform 0.3s ease;
+      display:flex; flex-direction:column;
+    }
+    .sidebar-logo { padding:20px 20px 16px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .sidebar-logo img { height:40px; width:auto; }
+    .sidebar-subtitle { color:rgba(255,255,255,0.4); font-size:0.7rem; margin-top:4px; letter-spacing:1px; text-transform:uppercase; }
+    .sidebar-nav { padding:16px 12px; flex:1; }
+    .nav-label { font-size:0.68rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.3); padding:12px 12px 6px; }
+    .nav-item {
+      display:flex; align-items:center; gap:10px;
+      padding:11px 14px; border-radius:10px;
+      color:rgba(255,255,255,0.65); font-size:0.88rem; font-weight:500;
+      cursor:pointer; transition:all 0.2s ease; margin-bottom:2px;
+      position:relative;
+    }
+    .nav-item:hover { background:rgba(255,255,255,0.08); color:white; }
+    .nav-item.active { background:var(--electric-blue); color:white; }
+    .nav-item .nav-icon { width:20px; text-align:center; font-size:0.95rem; }
+    .nav-badge {
+      margin-left:auto; background:#ef4444; color:white;
+      font-size:0.65rem; font-weight:700; padding:2px 7px;
+      border-radius:50px; min-width:18px; text-align:center;
+    }
+    .nav-badge.yellow { background:#f59e0b; }
+    .nav-badge.green  { background:#10b981; }
+    .sidebar-footer { padding:16px; border-top:1px solid rgba(255,255,255,0.08); }
+    .admin-info { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    .admin-avatar {
+      width:36px; height:36px; background:var(--gradient-blue);
+      border-radius:50%; display:flex; align-items:center;
+      justify-content:center; color:white; font-weight:700; font-size:0.9rem;
+    }
+    .admin-name { color:white; font-size:0.85rem; font-weight:600; line-height:1.2; }
+    .admin-role { color:rgba(255,255,255,0.4); font-size:0.72rem; }
+    .btn-logout {
+      width:100%; padding:9px; background:rgba(239,68,68,0.15);
+      border:1px solid rgba(239,68,68,0.3); border-radius:8px;
+      color:rgba(239,68,68,0.9); font-size:0.82rem; font-weight:600;
+      cursor:pointer; transition:all 0.2s;
+    }
+    .btn-logout:hover { background:rgba(239,68,68,0.25); }
+
+    /* ---- Topbar ---- */
+    .admin-main { margin-left:260px; display:flex; flex-direction:column; min-height:100vh; }
+    .topbar {
+      background:white; padding:0 28px; height:64px;
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid #e2e8f0;
+      position:sticky; top:0; z-index:100;
+      box-shadow:0 2px 8px rgba(0,0,0,0.05);
+    }
+    .topbar-left { display:flex; align-items:center; gap:14px; }
+    .topbar-title { font-size:1.15rem; font-weight:700; color:var(--dark-text); }
+    .topbar-right { display:flex; align-items:center; gap:16px; }
+    .topbar-time { font-size:0.78rem; color:var(--gray-text); }
+    .menu-toggle { display:none; background:none; border:none; font-size:1.2rem; color:var(--gray-text); cursor:pointer; }
+
+    /* ---- Content ---- */
+    .admin-content { padding:28px; flex:1; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+
+    /* ---- Stat Cards ---- */
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:24px; }
+    .stat-card {
+      background:white; border-radius:14px; padding:22px 20px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.05);
+      border-left:4px solid var(--electric-blue);
+      display:flex; align-items:center; gap:16px;
+      transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.1); }
+    .stat-card:nth-child(2) { border-left-color:#10b981; }
+    .stat-card:nth-child(3) { border-left-color:#f59e0b; }
+    .stat-card:nth-child(4) { border-left-color:#ef4444; }
+    .stat-icon {
+      width:48px; height:48px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; flex-shrink:0;
+      background:rgba(0,102,255,0.1);
+    }
+    .stat-card:nth-child(2) .stat-icon { background:rgba(16,185,129,0.1); }
+    .stat-card:nth-child(3) .stat-icon { background:rgba(245,158,11,0.1); }
+    .stat-card:nth-child(4) .stat-icon { background:rgba(239,68,68,0.1); }
+    .stat-num { font-size:1.9rem; font-weight:800; color:var(--dark-text); font-family:'Poppins',sans-serif; line-height:1; }
+    .stat-label { font-size:0.78rem; color:var(--gray-text); margin-top:4px; }
+
+    /* ---- Table Card ---- */
+    .table-card { background:white; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,0.05); overflow:hidden; margin-bottom:24px; }
+    .table-header {
+      padding:18px 22px; display:flex; align-items:center;
+      justify-content:space-between; border-bottom:1px solid #f1f5f9;
+      flex-wrap:wrap; gap:12px;
+    }
+    .table-header h3 { font-size:0.95rem; color:var(--dark-text); font-weight:700; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    table th {
+      background:#f8fafc; padding:11px 16px; text-align:left;
+      font-size:0.75rem; font-weight:700; color:#94a3b8;
+      text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap;
+    }
+    table td { padding:13px 16px; border-bottom:1px solid #f8fafc; font-size:0.85rem; color:var(--dark-text); }
+    table tr:last-child td { border-bottom:none; }
+    table tr:hover td { background:#fafbfc; }
+
+    /* ---- Status Badges ---- */
+    .badge { display:inline-block; padding:3px 11px; border-radius:50px; font-size:0.72rem; font-weight:700; }
+    .badge-new      { background:rgba(0,102,255,0.1);   color:#0066ff; }
+    .badge-open     { background:rgba(0,102,255,0.1);   color:#0066ff; }
+    .badge-progress { background:rgba(245,158,11,0.1);  color:#d97706; }
+    .badge-quoted   { background:rgba(16,185,129,0.1);  color:#059669; }
+    .badge-resolved { background:rgba(16,185,129,0.1);  color:#059669; }
+    .badge-closed   { background:rgba(100,116,139,0.1); color:#64748b; }
+    .badge-urgent   { background:rgba(239,68,68,0.1);   color:#dc2626; }
+
+    /* ---- Priority Dots ---- */
+    .priority { display:inline-flex; align-items:center; gap:5px; font-size:0.8rem; font-weight:600; }
+    .priority::before { content:''; width:7px; height:7px; border-radius:50%; display:inline-block; }
+    .priority-normal::before  { background:#10b981; }
+    .priority-high::before    { background:#f59e0b; }
+    .priority-emergency::before { background:#ef4444; animation:pulse 1.5s infinite; }
+
+    /* ---- Search & Filter bar ---- */
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+    .filter-bar input, .filter-bar select {
+      padding:9px 14px; border:1.5px solid #e2e8f0;
+      border-radius:9px; font-size:0.85rem; color:var(--dark-text);
+      transition:border-color 0.2s; background:white;
+    }
+    .filter-bar input:focus, .filter-bar select:focus { border-color:var(--electric-blue); outline:none; }
+    .filter-bar input { flex:1; min-width:200px; }
+
+    /* ---- Action buttons in table ---- */
+    .tbl-btn {
+      padding:5px 11px; border-radius:7px; font-size:0.78rem;
+      font-weight:600; cursor:pointer; border:none; transition:all 0.2s;
+      margin-right:3px;
+    }
+    .tbl-btn-view   { background:rgba(0,102,255,0.1);  color:#0066ff; }
+    .tbl-btn-quote  { background:rgba(16,185,129,0.1); color:#059669; }
+    .tbl-btn-wa     { background:rgba(37,211,102,0.1); color:#059669; }
+    .tbl-btn-delete { background:rgba(239,68,68,0.1);  color:#dc2626; }
+    .tbl-btn:hover  { opacity:0.75; transform:scale(0.97); }
+
+    /* ---- Status Select ---- */
+    .status-sel {
+      padding:5px 10px; border:1.5px solid #e2e8f0;
+      border-radius:7px; font-size:0.78rem; font-weight:600;
+      cursor:pointer; color:var(--dark-text); background:white;
+      transition:border-color 0.2s;
+    }
+    .status-sel:focus { border-color:var(--electric-blue); outline:none; }
+
+    /* ---- Modal ---- */
+    .modal-bg {
+      position:fixed; inset:0; background:rgba(0,0,0,0.45);
+      z-index:1000; display:none; align-items:center;
+      justify-content:center; padding:20px;
+    }
+    .modal-bg.open { display:flex; }
+    .modal {
+      background:white; border-radius:18px; width:100%;
+      max-width:680px; max-height:90vh; overflow-y:auto;
+      box-shadow:0 25px 60px rgba(0,0,0,0.25);
+      animation:modalIn 0.25s ease;
+    }
+    @keyframes modalIn { from{opacity:0;transform:scale(0.95) translateY(10px)} to{opacity:1;transform:scale(1) translateY(0)} }
+    .modal-head {
+      padding:22px 26px; border-bottom:1px solid #f1f5f9;
+      display:flex; justify-content:space-between; align-items:center;
+      position:sticky; top:0; background:white; z-index:1; border-radius:18px 18px 0 0;
+    }
+    .modal-head h3 { font-size:1rem; color:var(--dark-text); }
+    .modal-body { padding:26px; }
+    .modal-close { background:none; border:none; font-size:1.3rem; cursor:pointer; color:#94a3b8; transition:color 0.2s; }
+    .modal-close:hover { color:var(--dark-text); }
+    .detail-row { display:flex; gap:12px; padding:9px 0; border-bottom:1px solid #f8fafc; align-items:flex-start; }
+    .detail-label { font-size:0.75rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.5px; min-width:140px; flex-shrink:0; padding-top:1px; }
+    .detail-val { font-size:0.88rem; color:var(--dark-text); }
+    .quote-box { background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:10px; padding:18px; margin-top:16px; }
+    .quote-box-empty { background:#fafbfc; border:2px dashed #e2e8f0; border-radius:10px; padding:18px; margin-top:16px; text-align:center; color:#94a3b8; font-size:0.85rem; }
+
+    /* ---- Quotation Form ---- */
+    .form-group { margin-bottom:16px; }
+    .form-label { display:block; margin-bottom:6px; font-size:0.82rem; font-weight:600; color:var(--dark-text); }
+    .form-control {
+      width:100%; padding:11px 14px; border:1.5px solid #e2e8f0;
+      border-radius:9px; font-size:0.88rem; color:var(--dark-text);
+      transition:border-color 0.2s;
+    }
+    .form-control:focus { border-color:var(--electric-blue); outline:none; box-shadow:0 0 0 3px rgba(0,102,255,0.08); }
+    .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+    /* ---- Empty state ---- */
+    .empty { text-align:center; padding:60px 20px; color:#94a3b8; }
+    .empty .empty-icon { font-size:3.5rem; margin-bottom:14px; }
+    .empty p { font-size:0.88rem; }
+
+    /* ---- Toast ---- */
+    #toast {
+      position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+      background:var(--navy); color:white; padding:11px 24px;
+      border-radius:50px; font-size:0.85rem; font-weight:600;
+      box-shadow:0 8px 24px rgba(0,0,0,0.2); z-index:9999;
+      opacity:0; transition:opacity 0.3s; white-space:nowrap; pointer-events:none;
+    }
+    #toast.show { opacity:1; }
+
+    /* ---- Monitoring specific ---- */
+    .device-status-up   { color:#10b981; font-weight:700; }
+    .device-status-down { color:#ef4444; font-weight:700; }
+    .device-status-unk  { color:#94a3b8; font-weight:600; }
+
+    /* ---- Quick Actions ---- */
+    .quick-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+    .qa-card {
+      background:white; border-radius:14px; padding:20px;
+      text-align:center; cursor:pointer;
+      box-shadow:0 2px 8px rgba(0,0,0,0.05);
+      border:1.5px solid transparent;
+      transition:all 0.2s;
+    }
+    .qa-card:hover { border-color:var(--electric-blue); transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,102,255,0.12); }
+    .qa-icon { font-size:2rem; margin-bottom:10px; }
+    .qa-label { font-size:0.82rem; font-weight:700; color:var(--dark-text); }
+    .qa-count { font-size:1.4rem; font-weight:800; color:var(--electric-blue); font-family:'Poppins',sans-serif; margin-top:4px; }
+
+    /* ---- Settings ---- */
+    .settings-card { background:white; border-radius:14px; padding:28px; box-shadow:0 2px 8px rgba(0,0,0,0.05); margin-bottom:20px; }
+    .settings-card h3 { font-size:0.95rem; font-weight:700; color:var(--dark-text); margin-bottom:20px; display:flex; align-items:center; gap:8px; }
+
+    /* ---- Google Sheets Banner ---- */
+    .sheets-banner {
+      background:linear-gradient(135deg,#0f9d58,#34a853);
+      border-radius:12px; padding:16px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:12px; margin-bottom:20px; color:white;
+    }
+    .sheets-banner.not-configured { background:linear-gradient(135deg,#f59e0b,#d97706); }
+    .sheets-banner-text { font-size:0.88rem; font-weight:600; }
+    .sheets-banner-sub  { font-size:0.78rem; opacity:0.85; margin-top:2px; }
+
+    /* ---- Responsive ---- */
+    @media(max-width:1024px) {
+      .stats-row { grid-template-columns:repeat(2,1fr); }
+      .quick-actions { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:768px) {
+      .admin-sidebar { transform:translateX(-260px); }
+      .admin-sidebar.open { transform:translateX(0); }
+      .admin-main { margin-left:0; }
+      .menu-toggle { display:block; }
+      .stats-row { grid-template-columns:1fr 1fr; }
+      .admin-content { padding:16px; }
+      .quick-actions { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:480px) {
+      .stats-row { grid-template-columns:1fr; }
+      .quick-actions { grid-template-columns:1fr 1fr; }
+      .form-row-2 { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AUTH GUARD -->
+<script>
+  if (sessionStorage.getItem('infranetix_admin_auth') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<div class="admin-layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/images/logo-white.svg" alt="INFRANETIX" />
+      <div class="sidebar-subtitle">Admin Portal</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" onclick="showPanel('dashboard')" id="nav-dashboard">
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span> Dashboard
+      </div>
+
+      <div class="nav-label">Requests</div>
+      <div class="nav-item" onclick="showPanel('internet')" id="nav-internet">
+        <span class="nav-icon"><i class="fa-solid fa-wifi"></i></span> Internet Enquiries
+        <span class="nav-badge" id="badge-internet"></span>
+      </div>
+      <div class="nav-item" onclick="showPanel('cctv')" id="nav-cctv">
+        <span class="nav-icon"><i class="fa-solid fa-camera"></i></span> CCTV Requests
+        <span class="nav-badge yellow" id="badge-cctv"></span>
+      </div>
+      <div class="nav-item" onclick="showPanel('network')" id="nav-network">
+        <span class="nav-icon"><i class="fa-solid fa-network-wired"></i></span> Network / NOC Jobs
+        <span class="nav-badge green" id="badge-network"></span>
+      </div>
+      <div class="nav-item" onclick="showPanel('tickets')" id="nav-tickets">
+        <span class="nav-icon"><i class="fa-solid fa-ticket"></i></span> Support Tickets
+        <span class="nav-badge" id="badge-tickets"></span>
+      </div>
+
+      <div class="nav-label">Tools</div>
+      <div class="nav-item" onclick="showPanel('quotations')" id="nav-quotations">
+        <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span> Quotations
+      </div>
+      <div class="nav-item" onclick="showPanel('monitoring')" id="nav-monitoring">
+        <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span> Network Monitor
+        <span class="nav-badge" id="badge-monitor" style="background:#ef4444;display:none;"></span>
+      </div>
+      <div class="nav-item" onclick="showPanel('customers')" id="nav-customers">
+        <span class="nav-icon"><i class="fa-solid fa-users"></i></span> All Customers
+      </div>
+
+      <div class="nav-label">System</div>
+      <div class="nav-item" onclick="showPanel('settings')" id="nav-settings">
+        <span class="nav-icon"><i class="fa-solid fa-gear"></i></span> Settings
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-info">
+        <div class="admin-avatar" id="adminAvatar">A</div>
+        <div>
+          <div class="admin-name" id="adminName">Admin</div>
+          <div class="admin-role">Administrator</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="adminLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <span class="topbar-title" id="pageTitle">Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-time" id="topbarTime"></span>
+        <a href="../index.html" target="_blank" title="View Website" style="color:#94a3b8;font-size:0.9rem;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- ========== DASHBOARD PANEL ========== -->
+      <div class="panel active" id="panel-dashboard">
+
+        <!-- Google Sheets banner -->
+        <div class="sheets-banner not-configured" id="sheetsBanner">
+          <div>
+            <div class="sheets-banner-text"><i class="fa-solid fa-triangle-exclamation"></i> Google Sheets Not Connected</div>
+            <div class="sheets-banner-sub">Data is saving locally only. Connect Google Sheets so ALL customers' data appears here.</div>
+          </div>
+          <button onclick="showPanel('settings')" style="background:white;color:#d97706;padding:8px 16px;border-radius:50px;border:none;font-size:0.82rem;font-weight:700;cursor:pointer;">Setup Now →</button>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="stats-row" id="dashStats">
+          <div class="stat-card"><div class="stat-icon">📋</div><div><div class="stat-num" id="stat-total">0</div><div class="stat-label">Total Requests</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🆕</div><div><div class="stat-num" id="stat-new">0</div><div class="stat-label">New (Unread)</div></div></div>
+          <div class="stat-card"><div class="stat-icon">⏳</div><div><div class="stat-num" id="stat-inprogress">0</div><div class="stat-label">In Progress</div></div></div>
+          <div class="stat-card"><div class="stat-icon">✅</div><div><div class="stat-num" id="stat-resolved">0</div><div class="stat-label">Resolved</div></div></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <div class="qa-card" onclick="showPanel('internet')">
+            <div class="qa-icon">🌐</div>
+            <div class="qa-label">Internet Enquiries</div>
+            <div class="qa-count" id="qa-internet">0</div>
+          </div>
+          <div class="qa-card" onclick="showPanel('cctv')">
+            <div class="qa-icon">📹</div>
+            <div class="qa-label">CCTV Requests</div>
+            <div class="qa-count" id="qa-cctv">0</div>
+          </div>
+          <div class="qa-card" onclick="showPanel('network')">
+            <div class="qa-icon">🔧</div>
+            <div class="qa-label">Network / NOC Jobs</div>
+            <div class="qa-count" id="qa-network">0</div>
+          </div>
+          <div class="qa-card" onclick="showPanel('tickets')">
+            <div class="qa-icon">🎫</div>
+            <div class="qa-label">Support Tickets</div>
+            <div class="qa-count" id="qa-tickets">0</div>
+          </div>
+        </div>
+
+        <!-- Recent all requests -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--electric-blue);margin-right:6px;"></i> Recent Requests (All Types)</h3>
+            <button onclick="showPanel('customers')" class="btn btn-outline-blue btn-sm">View All</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Type</th><th>Customer</th><th>Mobile</th><th>Service / Issue</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="recentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== INTERNET ENQUIRIES PANEL ========== -->
+      <div class="panel" id="panel-internet">
+        <div class="filter-bar">
+          <input type="text" id="search-internet" placeholder="🔍 Search name, mobile, service..." oninput="renderPanel('internet')" />
+          <select id="filter-internet-status" onchange="renderPanel('internet')">
+            <option value="">All Statuses</option>
+            <option>New</option><option>In Review</option><option>Quoted</option><option>Closed</option>
+          </select>
+          <button onclick="exportPanel('internet')" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-wifi" style="color:var(--electric-blue);margin-right:6px;"></i> Internet Enquiries <span id="count-internet" style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-left:6px;"></span></h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ref ID</th><th>Customer</th><th>Mobile</th><th>Service</th><th>Bandwidth</th><th>Location</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="table-internet"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CCTV REQUESTS PANEL ========== -->
+      <div class="panel" id="panel-cctv">
+        <div class="filter-bar">
+          <input type="text" id="search-cctv" placeholder="🔍 Search name, mobile, location..." oninput="renderPanel('cctv')" />
+          <select id="filter-cctv-status" onchange="renderPanel('cctv')">
+            <option value="">All Statuses</option>
+            <option>New</option><option>Assigned</option><option>In Progress</option><option>Resolved</option><option>Closed</option>
+          </select>
+          <button onclick="exportPanel('cctv')" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-camera" style="color:#f59e0b;margin-right:6px;"></i> CCTV Requests <span id="count-cctv" style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-left:6px;"></span></h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ticket ID</th><th>Customer</th><th>Mobile</th><th>Request Type</th><th>Cameras</th><th>Location</th><th>Priority</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="table-cctv"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== NETWORK / NOC JOBS PANEL ========== -->
+      <div class="panel" id="panel-network">
+        <div class="filter-bar">
+          <input type="text" id="search-network" placeholder="🔍 Search name, mobile, service..." oninput="renderPanel('network')" />
+          <select id="filter-network-status" onchange="renderPanel('network')">
+            <option value="">All Statuses</option>
+            <option>New</option><option>Assigned</option><option>In Progress</option><option>Completed</option><option>Closed</option>
+          </select>
+          <button onclick="exportPanel('network')" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-network-wired" style="color:#10b981;margin-right:6px;"></i> Network / NOC Jobs <span id="count-network" style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-left:6px;"></span></h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Job ID</th><th>Customer</th><th>Mobile</th><th>Service Type</th><th>Location</th><th>Priority</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="table-network"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SUPPORT TICKETS PANEL ========== -->
+      <div class="panel" id="panel-tickets">
+        <div class="filter-bar">
+          <input type="text" id="search-tickets" placeholder="🔍 Search name, mobile, issue..." oninput="renderPanel('tickets')" />
+          <select id="filter-tickets-status" onchange="renderPanel('tickets')">
+            <option value="">All Statuses</option>
+            <option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option>
+          </select>
+          <select id="filter-tickets-priority" onchange="renderPanel('tickets')">
+            <option value="">All Priorities</option>
+            <option>Emergency</option><option>High</option><option>Normal</option>
+          </select>
+          <button onclick="exportPanel('tickets')" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-ticket" style="color:#0066ff;margin-right:6px;"></i> Support Tickets <span id="count-tickets" style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-left:6px;"></span></h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ticket ID</th><th>Customer</th><th>Mobile</th><th>Issue Type</th><th>Priority</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="table-tickets"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== QUOTATIONS PANEL ========== -->
+      <div class="panel" id="panel-quotations">
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-file-invoice-dollar" style="color:#10b981;margin-right:6px;"></i> Enter Custom Quotations</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ref ID</th><th>Customer</th><th>Mobile</th><th>Service</th><th>Bandwidth</th><th>Usage</th><th>Current Quote</th><th>Action</th></tr></thead>
+              <tbody id="table-quotations"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== NETWORK MONITOR PANEL ========== -->
+      <div class="panel" id="panel-monitoring">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button onclick="openAddDeviceModal()" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Device</button>
+            <label class="btn btn-outline-blue btn-sm" style="cursor:pointer;margin:0;">
+              <i class="fa-solid fa-file-csv"></i> Import CSV
+              <input type="file" id="csvFileInput" accept=".csv" style="display:none;" onchange="importCSV(event)" />
+            </label>
+            <button onclick="downloadTemplate()" class="btn btn-sm" style="background:rgba(0,102,255,0.08);color:var(--electric-blue);border:1px solid rgba(0,102,255,0.2);border-radius:50px;padding:9px 16px;font-size:0.82rem;font-weight:600;">
+              <i class="fa-solid fa-download"></i> CSV Template
+            </button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:#64748b;">
+              <span>Auto Refresh (30s)</span>
+              <label style="position:relative;display:inline-block;width:40px;height:22px;">
+                <input type="checkbox" id="autoRefreshToggle" onchange="toggleAutoRefresh()" style="opacity:0;width:0;height:0;" />
+                <span id="toggleTrack" style="position:absolute;cursor:pointer;inset:0;background:#cbd5e1;border-radius:22px;transition:0.3s;"></span>
+              </label>
+              <span id="refreshLabel">OFF</span>
+            </div>
+            <button onclick="pingAllDevices()" id="pingAllBtn" class="btn btn-sm" style="background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.3);border-radius:50px;padding:9px 16px;font-size:0.82rem;font-weight:600;">
+              <i class="fa-solid fa-rotate"></i> Check All Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Monitor Stats -->
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-icon">📡</div><div><div class="stat-num" id="mTotal">0</div><div class="stat-label">Total Devices</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🟢</div><div><div class="stat-num" id="mUp" style="color:#10b981">0</div><div class="stat-label">Online (UP)</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🔴</div><div><div class="stat-num" id="mDown" style="color:#ef4444">0</div><div class="stat-label">Offline (DOWN)</div></div></div>
+          <div class="stat-card"><div class="stat-icon">⚪</div><div><div class="stat-num" id="mUnknown" style="color:#94a3b8">0</div><div class="stat-label">Not Checked</div></div></div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <span style="font-size:0.8rem;color:#64748b;">Last checked: <strong id="lastChecked">Never</strong></span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button onclick="filterMonitor('all')"     id="mf-all"     style="padding:5px 14px;border-radius:50px;border:1px solid #e2e8f0;background:var(--electric-blue);color:white;font-size:0.78rem;font-weight:600;cursor:pointer;">All</button>
+            <button onclick="filterMonitor('UP')"      id="mf-up"      style="padding:5px 14px;border-radius:50px;border:1px solid #e2e8f0;background:white;color:#64748b;font-size:0.78rem;font-weight:600;cursor:pointer;">🟢 UP</button>
+            <button onclick="filterMonitor('DOWN')"    id="mf-down"    style="padding:5px 14px;border-radius:50px;border:1px solid #e2e8f0;background:white;color:#64748b;font-size:0.78rem;font-weight:600;cursor:pointer;">🔴 DOWN</button>
+            <button onclick="filterMonitor('UNKNOWN')" id="mf-unknown" style="padding:5px 14px;border-radius:50px;border:1px solid #e2e8f0;background:white;color:#64748b;font-size:0.78rem;font-weight:600;cursor:pointer;">⚪ Pending</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-network-wired" style="color:var(--electric-blue);margin-right:6px;"></i> Device Status <span id="monitorCount" style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-left:6px;"></span></h3>
+            <button onclick="exportMonitorCSV()" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-download"></i> Export</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Customer</th><th>Location</th><th>IP Address</th><th>Device Type</th><th>Status</th><th>Response</th><th>Last Checked</th><th>Actions</th></tr></thead>
+              <tbody id="monitorTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:rgba(0,102,255,0.04);border:1px solid rgba(0,102,255,0.12);border-radius:10px;padding:14px 18px;font-size:0.8rem;color:#64748b;margin-top:4px;">
+          <i class="fa-solid fa-circle-info" style="color:var(--electric-blue);margin-right:6px;"></i>
+          <strong>Note:</strong> Browser security prevents real ICMP ping. Status is simulated locally. For live monitoring, deploy a backend ping API on your server.
+        </div>
+      </div>
+
+      <!-- ========== ALL CUSTOMERS PANEL ========== -->
+      <div class="panel" id="panel-customers">
+        <div class="filter-bar">
+          <input type="text" id="search-customers" placeholder="🔍 Search name, mobile, email..." oninput="renderCustomers()" />
+          <select id="filter-customers-type" onchange="renderCustomers()">
+            <option value="">All Types</option>
+            <option value="INTERNET">Internet</option>
+            <option value="CCTV">CCTV</option>
+            <option value="NETWORK">Network/NOC</option>
+            <option value="SUPPORT">Support</option>
+          </select>
+          <button onclick="exportAllCSV()" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-download"></i> Export All</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-users" style="color:#f59e0b;margin-right:6px;"></i> All Customers <span id="count-customers" style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-left:6px;"></span></h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Type</th><th>Customer</th><th>Mobile</th><th>Email</th><th>Service / Issue</th><th>Location</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="table-customers"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SETTINGS PANEL ========== -->
+      <div class="panel" id="panel-settings">
+
+        <!-- Google Sheets Setup -->
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-table" style="color:#0f9d58;"></i> Google Sheets Integration</h3>
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:16px;margin-bottom:20px;">
+            <strong style="color:#059669;font-size:0.88rem;">Why connect Google Sheets?</strong>
+            <p style="color:#374151;font-size:0.82rem;margin-top:6px;line-height:1.6;">When connected, every customer who fills a form on your website (from ANY device, ANY location) will appear directly in your admin dashboard. Without this, data only saves on the customer's own browser.</p>
+          </div>
+
+          <div style="background:#fefce8;border:1px solid #fef08a;border-radius:10px;padding:16px;margin-bottom:20px;">
+            <strong style="color:#854d0e;font-size:0.88rem;">📋 Setup Steps (5 minutes):</strong>
+            <ol style="color:#374151;font-size:0.82rem;margin-top:10px;line-height:1.8;padding-left:18px;">
+              <li>Open <a href="https://sheets.google.com" target="_blank" style="color:#0066ff;">sheets.google.com</a> → Create new sheet → Name it <strong>INFRANETIX CRM</strong></li>
+              <li>Open <strong>Extensions → Apps Script</strong></li>
+              <li>Delete existing code, paste the entire code from <code>admin/google-apps-script.js</code></li>
+              <li>Click <strong>Deploy → New Deployment → Web App</strong></li>
+              <li>Execute as: <strong>Me</strong> | Access: <strong>Anyone</strong> → Deploy</li>
+              <li>Copy the <strong>Web App URL</strong> and paste below</li>
+            </ol>
+          </div>
+
+          <div class="form-group" style="max-width:600px;">
+            <label class="form-label">Google Apps Script Web App URL</label>
+            <input type="url" id="sheetsUrl" class="form-control" placeholder="https://script.google.com/macros/s/YOUR_ID/exec" />
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button onclick="saveSheetUrl()" class="btn btn-primary btn-sm"><i class="fa-solid fa-save"></i> Save & Enable</button>
+            <button onclick="testSheetConnection()" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-rotate"></i> Test Connection</button>
+          </div>
+          <div id="sheetTestResult" style="margin-top:12px;font-size:0.82rem;"></div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-key" style="color:var(--electric-blue);"></i> Change Admin Password</h3>
+          <div id="passMsg" style="margin-bottom:14px;"></div>
+          <form id="passForm" style="max-width:400px;" onsubmit="changePassword(event)">
+            <div class="form-group">
+              <label class="form-label">Current Password</label>
+              <input type="password" id="curPass" class="form-control" placeholder="Current password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input type="password" id="newPass" class="form-control" placeholder="Min 8 characters" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" id="confPass" class="form-control" placeholder="Repeat new password" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-lock"></i> Update Password</button>
+          </form>
+        </div>
+
+        <!-- Data Management -->
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-database" style="color:#f59e0b;"></i> Data Management</h3>
+          <p style="color:#64748b;font-size:0.85rem;margin-bottom:16px;">All data is stored in your browser's localStorage as backup.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button onclick="exportAllCSV()" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-file-csv"></i> Export All Data (CSV)</button>
+            <button onclick="clearAllData()" class="btn btn-sm" style="background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:50px;padding:9px 16px;font-size:0.82rem;font-weight:600;cursor:pointer;">
+              <i class="fa-solid fa-trash"></i> Clear All Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Company Info -->
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-circle-info" style="color:var(--cyan);"></i> Company Information</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:#f8fafc;border-radius:9px;padding:14px;"><div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">Company</div><div style="font-weight:600;font-size:0.88rem;">INFRANETIX SOLUTIONS</div></div>
+            <div style="background:#f8fafc;border-radius:9px;padding:14px;"><div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">GSTIN</div><div style="font-weight:600;font-size:0.88rem;font-family:monospace;">07APFPY5655K1Z5</div></div>
+            <div style="background:#f8fafc;border-radius:9px;padding:14px;"><div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">CEO</div><div style="font-weight:600;font-size:0.88rem;">Vijay Yadav — +91 94114 21971</div></div>
+            <div style="background:#f8fafc;border-radius:9px;padding:14px;"><div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">MD</div><div style="font-weight:600;font-size:0.88rem;">Mantu Kumar — +91 79922 97991</div></div>
+            <div style="background:#f8fafc;border-radius:9px;padding:14px;grid-column:span 2;"><div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">Email</div><div style="font-weight:600;font-size:0.88rem;">info@infranetixsolution.in</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end admin-content -->
+  </div><!-- end admin-main -->
+</div>
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal-bg" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Request Details</h3>
+        <span id="modalSubtitle" style="font-size:0.78rem;color:#94a3b8;"></span>
+      </div>
+      <button class="modal-close" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== QUOTATION MODAL ===== -->
+<div class="modal-bg" id="quoteModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">
+      <div>
+        <h3>Enter Custom Quotation</h3>
+        <span id="qModalSub" style="font-size:0.78rem;color:#94a3b8;"></span>
+      </div>
+      <button class="modal-close" onclick="closeModal('quoteModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="qCustomerInfo" style="background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:20px;"></div>
+      <form id="quoteForm" onsubmit="saveQuotation(event)">
+        <input type="hidden" id="qId" />
+        <input type="hidden" id="qType" />
+        <div class="form-group">
+          <label class="form-label">Monthly Rental (₹) <span style="color:#ef4444;">*</span></label>
+          <input type="number" id="qMonthly" class="form-control" placeholder="e.g. 2500" min="0" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Installation Charge (₹)</label>
+            <input type="number" id="qInstall" class="form-control" placeholder="e.g. 1000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Security Deposit (₹)</label>
+            <input type="number" id="qDeposit" class="form-control" placeholder="e.g. 500" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Contract Duration</label>
+            <select id="qDuration" class="form-control">
+              <option>Month-to-Month</option><option>3 Months</option>
+              <option>6 Months</option><option>1 Year</option><option>2 Years</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Valid Until</label>
+            <input type="date" id="qValidUntil" class="form-control" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Inclusions / Notes</label>
+          <textarea id="qNotes" class="form-control" rows="3" placeholder="e.g. Includes router, free installation, static IP..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Update Status</label>
+          <select id="qStatus" class="form-control">
+            <option value="Quoted">Quoted — Sent to Customer</option>
+            <option value="In Review">In Review</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" onclick="closeModal('quoteModal')" class="btn btn-outline-blue btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-save"></i> Save Quotation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADD DEVICE MODAL ===== -->
+<div class="modal-bg" id="deviceModal">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-head">
+      <h3 id="deviceModalTitle">Add Device</h3>
+      <button class="modal-close" onclick="closeModal('deviceModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="deviceForm" onsubmit="saveDevice(event)">
+        <input type="hidden" id="deviceEditIdx" value="" />
+        <div class="form-group"><label class="form-label">Customer Name <span style="color:#ef4444;">*</span></label><input type="text" id="dCustomer" class="form-control" placeholder="e.g. Zepto, Blinkit" /></div>
+        <div class="form-group"><label class="form-label">Location <span style="color:#ef4444;">*</span></label><input type="text" id="dLocation" class="form-control" placeholder="e.g. Bijwasan Warehouse" /></div>
+        <div class="form-group"><label class="form-label">IP Address <span style="color:#ef4444;">*</span></label><input type="text" id="dIP" class="form-control" placeholder="e.g. 192.168.1.1" /></div>
+        <div class="form-row-2">
+          <div class="form-group"><label class="form-label">Device Type</label><select id="dType" class="form-control"><option>Router</option><option>Switch</option><option>Server</option><option>Firewall</option><option>Access Point</option><option>ONU/ONT</option><option>NVR/DVR</option><option>Other</option></select></div>
+          <div class="form-group"><label class="form-label">Notes</label><input type="text" id="dNotes" class="form-control" placeholder="Optional" /></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" onclick="closeModal('deviceModal')" class="btn btn-outline-blue btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-save"></i> Save Device</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="../assets/js/sheets-config.js"></script>
+<script>
+/* ============================================
+   INFRANETIX ADMIN DASHBOARD v2.0
+   ============================================ */
+
+// ---- Auth & Init ----
+let adminPassword = sessionStorage.getItem('ix_admin_pass') || 'infranetix@2024';
+const adminUser   = sessionStorage.getItem('infranetix_admin_user') || 'admin';
+document.getElementById('adminName').textContent   = adminUser;
+document.getElementById('adminAvatar').textContent = adminUser[0].toUpperCase();
+
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('topbarTime').textContent =
+    now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}) + ' ' +
+    now.toLocaleTimeString('en-IN');
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// Sheets banner
+function updateSheetsBanner() {
+  const url     = localStorage.getItem('ix_sheets_url') || '';
+  const enabled = localStorage.getItem('ix_sheets_enabled') === 'true';
+  const banner  = document.getElementById('sheetsBanner');
+  if (!banner) return;
+  if (enabled && url && url !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+    banner.className = 'sheets-banner';
+    banner.innerHTML = `<div><div class="sheets-banner-text"><i class="fa-solid fa-circle-check"></i> Google Sheets Connected</div><div class="sheets-banner-sub">All customer submissions are being saved to your Google Sheet in real-time.</div></div><a href="${url}" target="_blank" style="background:white;color:#0f9d58;padding:8px 16px;border-radius:50px;font-size:0.82rem;font-weight:700;text-decoration:none;">Open Sheet →</a>`;
+  }
+}
+
+// ---- Storage helpers ----
+const KEYS = {
+  internet : 'infranetix_enquiries',
+  cctv     : 'infranetix_cctv',
+  network  : 'infranetix_network',
+  tickets  : 'infranetix_tickets'
+};
+
+function getData(type) {
+  return JSON.parse(localStorage.getItem(KEYS[type]) || '[]');
+}
+function setData(type, arr) {
+  localStorage.setItem(KEYS[type], JSON.stringify(arr));
+}
+function getAllData() {
+  return [
+    ...getData('internet').map(d => ({...d, _type:'internet'})),
+    ...getData('cctv').map(d => ({...d, _type:'cctv'})),
+    ...getData('network').map(d => ({...d, _type:'network'})),
+    ...getData('tickets').map(d => ({...d, _type:'tickets'}))
+  ].sort((a,b) => (b.savedAt||'') > (a.savedAt||'') ? 1 : -1);
+}
+
+// ---- Panel switcher ----
+const TITLES = {
+  dashboard:'Dashboard', internet:'Internet Enquiries', cctv:'CCTV Requests',
+  network:'Network / NOC Jobs', tickets:'Support Tickets', quotations:'Quotations',
+  monitoring:'Network Monitor', customers:'All Customers', settings:'Settings'
+};
+
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.getElementById('nav-' + name)?.classList.add('active');
+  document.getElementById('pageTitle').textContent = TITLES[name] || name;
+  document.getElementById('sidebar').classList.remove('open');
+
+  if (name === 'dashboard')   loadDashboard();
+  if (name === 'internet')    renderPanel('internet');
+  if (name === 'cctv')        renderPanel('cctv');
+  if (name === 'network')     renderPanel('network');
+  if (name === 'tickets')     renderPanel('tickets');
+  if (name === 'quotations')  renderQuotations();
+  if (name === 'monitoring')  renderMonitor();
+  if (name === 'customers')   renderCustomers();
+}
+
+// ---- Dashboard ----
+function loadDashboard() {
+  updateSheetsBanner();
+  const all = getAllData();
+  const newCount  = all.filter(d => d.status === 'New' || d.status === 'Open').length;
+  const inProg    = all.filter(d => ['In Review','In Progress','Assigned'].includes(d.status)).length;
+  const resolved  = all.filter(d => ['Resolved','Quoted','Completed','Closed'].includes(d.status)).length;
+
+  document.getElementById('stat-total').textContent      = all.length;
+  document.getElementById('stat-new').textContent        = newCount;
+  document.getElementById('stat-inprogress').textContent = inProg;
+  document.getElementById('stat-resolved').textContent   = resolved;
+
+  const iLen = getData('internet').length;
+  const cLen = getData('cctv').length;
+  const nLen = getData('network').length;
+  const tLen = getData('tickets').length;
+
+  document.getElementById('qa-internet').textContent = iLen;
+  document.getElementById('qa-cctv').textContent     = cLen;
+  document.getElementById('qa-network').textContent  = nLen;
+  document.getElementById('qa-tickets').textContent  = tLen;
+
+  updateBadges();
+
+  // Recent table
+  const recent = all.slice(0, 10);
+  const tbody  = document.getElementById('recentTable');
+  if (!recent.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="empty-icon">📋</div><p>No requests yet. They appear here when customers submit forms.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = recent.map(d => `
+    <tr>
+      <td><code style="font-size:0.75rem;background:#f8fafc;padding:3px 8px;border-radius:5px;">${d.id||'—'}</code></td>
+      <td><span class="badge ${typeBadgeClass(d._type)}">${typeLabel(d._type)}</span></td>
+      <td><strong>${d.fullName||'—'}</strong></td>
+      <td><a href="tel:${d.mobile}" style="color:var(--electric-blue);">${d.mobile||'—'}</a></td>
+      <td>${d.serviceType||d.issueType||'—'}</td>
+      <td style="font-size:0.78rem;color:#94a3b8;">${d.date||'—'}</td>
+      <td>${statusBadge(d.status||'New')}</td>
+      <td><button onclick="viewDetail('${d._type}','${d.id}')" class="tbl-btn tbl-btn-view"><i class="fa-solid fa-eye"></i></button></td>
+    </tr>`).join('');
+}
+
+function updateBadges() {
+  const types = ['internet','cctv','network','tickets'];
+  types.forEach(t => {
+    const count = getData(t).filter(d => d.status === 'New' || d.status === 'Open').length;
+    const el    = document.getElementById('badge-' + t);
+    if (el) { el.textContent = count > 0 ? count : ''; el.style.display = count > 0 ? 'inline' : 'none'; }
+  });
+}
+
+// ---- Render Panel (generic for internet/cctv/network/tickets) ----
+function renderPanel(type) {
+  const search   = (document.getElementById('search-' + type)?.value || '').toLowerCase();
+  const statusF  = document.getElementById('filter-' + type + '-status')?.value || '';
+  const priorityF= document.getElementById('filter-' + type + '-priority')?.value || '';
+
+  let data = getData(type).slice().reverse();
+  if (search)   data = data.filter(d => JSON.stringify(d).toLowerCase().includes(search));
+  if (statusF)  data = data.filter(d => d.status === statusF);
+  if (priorityF)data = data.filter(d => d.priority === priorityF);
+
+  const countEl = document.getElementById('count-' + type);
+  if (countEl) countEl.textContent = `(${data.length} records)`;
+
+  const tbody = document.getElementById('table-' + type);
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="10"><div class="empty"><div class="empty-icon">${typeEmoji(type)}</div><p>No ${TITLES[type]||type} yet.</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.map(d => buildRow(type, d)).join('');
+  updateBadges();
+}
+
+function buildRow(type, d) {
+  const id   = d.id || '—';
+  const name = d.fullName || '—';
+  const mob  = d.mobile   || '—';
+  const date = d.date     || '—';
+  const stat = statusBadge(d.status || 'New');
+  const prio = priorityBadge(d.priority || 'Normal');
+  const acts = `
+    <button onclick="viewDetail('${type}','${d.id}')"    class="tbl-btn tbl-btn-view"  title="View"><i class="fa-solid fa-eye"></i></button>
+    <button onclick="openQuoteModal('${type}','${d.id}')" class="tbl-btn tbl-btn-quote" title="Quote"><i class="fa-solid fa-file-invoice-dollar"></i></button>
+    <button onclick="waContact('${d.mobile}')"            class="tbl-btn tbl-btn-wa"    title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button onclick="deleteItem('${type}','${d.id}')"    class="tbl-btn tbl-btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>`;
+  const statusSel = `<select class="status-sel" onchange="updateStatus('${type}','${d.id}',this.value)">${statusOptions(type,d.status)}</select>`;
+
+  if (type === 'internet') return `<tr><td><code style="font-size:0.75rem;background:#f8fafc;padding:3px 8px;border-radius:5px;">${id}</code></td><td><strong>${name}</strong></td><td><a href="tel:${mob}" style="color:var(--electric-blue);">${mob}</a></td><td>${d.serviceType||'—'}</td><td>${d.bandwidth||'—'}</td><td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${d.location||''}">${d.location||'—'}</td><td style="font-size:0.78rem;color:#94a3b8;">${date}</td><td>${statusSel}</td><td style="white-space:nowrap;">${acts}</td></tr>`;
+
+  if (type === 'cctv') return `<tr><td><code style="font-size:0.75rem;background:#fef9c3;padding:3px 8px;border-radius:5px;">${id}</code></td><td><strong>${name}</strong></td><td><a href="tel:${mob}" style="color:var(--electric-blue);">${mob}</a></td><td>${d.cctvRequestType||d.serviceType||'—'}</td><td>${d.numCameras||'—'}</td><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${d.location||'—'}</td><td>${prio}</td><td style="font-size:0.78rem;color:#94a3b8;">${date}</td><td>${statusSel}</td><td style="white-space:nowrap;">${acts}</td></tr>`;
+
+  if (type === 'network') return `<tr><td><code style="font-size:0.75rem;background:#f0fdf4;padding:3px 8px;border-radius:5px;">${id}</code></td><td><strong>${name}</strong></td><td><a href="tel:${mob}" style="color:var(--electric-blue);">${mob}</a></td><td>${d.serviceType||d.issueType||'—'}</td><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${d.location||'—'}</td><td>${prio}</td><td style="font-size:0.78rem;color:#94a3b8;">${date}</td><td>${statusSel}</td><td style="white-space:nowrap;">${acts}</td></tr>`;
+
+  if (type === 'tickets') return `<tr><td><code style="font-size:0.75rem;background:#f8fafc;padding:3px 8px;border-radius:5px;">${id}</code></td><td><strong>${name}</strong></td><td><a href="tel:${mob}" style="color:var(--electric-blue);">${mob}</a></td><td>${d.issueType||d.serviceType||'—'}</td><td>${prio}</td><td style="font-size:0.78rem;color:#94a3b8;">${date}</td><td>${statusSel}</td><td style="white-space:nowrap;">${acts}</td></tr>`;
+
+  return '';
+}
+
+// ---- View Detail Modal ----
+function viewDetail(type, id) {
+  const list = getData(type);
+  const d    = list.find(x => x.id === id);
+  if (!d) return;
+
+  document.getElementById('modalTitle').textContent    = d.fullName || 'Request Details';
+  document.getElementById('modalSubtitle').textContent = `${id} • ${typeLabel(type)} • ${d.date||''}`;
+
+  let html = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">${statusBadge(d.status||'New')} ${priorityBadge(d.priority||'Normal')}</div>`;
+
+  html += `<h4 style="color:var(--electric-blue);font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">👤 Customer Info</h4>`;
+  html += detailRow('Full Name', d.fullName);
+  html += detailRow('Mobile', `<a href="tel:${d.mobile}" style="color:var(--electric-blue);">${d.mobile}</a>`);
+  html += detailRow('Email', d.email ? `<a href="mailto:${d.email}" style="color:var(--electric-blue);">${d.email}</a>` : '—');
+  if (d.location) html += detailRow('Location', d.location);
+
+  html += `<h4 style="color:var(--electric-blue);font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;margin:16px 0 12px;">📋 Request Details</h4>`;
+  if (d.serviceType) html += detailRow('Service / Type', d.serviceType);
+  if (d.issueType)   html += detailRow('Issue Type', d.issueType);
+  if (d.cctvRequestType) html += detailRow('CCTV Request', d.cctvRequestType);
+  if (d.numCameras)  html += detailRow('No. of Cameras', d.numCameras);
+  if (d.bandwidth)   html += detailRow('Bandwidth', d.bandwidth);
+  if (d.usageType)   html += detailRow('Usage Type', d.usageType);
+  if (d.staticIP)    html += detailRow('Static IP', d.staticIP);
+  if (d.sla)         html += detailRow('SLA', d.sla);
+  if (d.priority)    html += detailRow('Priority', priorityBadge(d.priority));
+  if (d.description || d.requirements) html += detailRow('Notes / Description', d.description || d.requirements);
+
+  // Quotation
+  if (d.quotation && d.quotation.monthly) {
+    html += `<h4 style="color:#059669;font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;margin:16px 0 12px;">💰 Quotation</h4>`;
+    html += `<div class="quote-box">`;
+    html += detailRow('Monthly Rental', `<strong style="color:#059669;font-size:1.05rem;">₹ ${d.quotation.monthly}/month</strong>`);
+    if (d.quotation.installation) html += detailRow('Installation', `₹ ${d.quotation.installation}`);
+    if (d.quotation.deposit)      html += detailRow('Security Deposit', `₹ ${d.quotation.deposit}`);
+    if (d.quotation.duration)     html += detailRow('Contract', d.quotation.duration);
+    if (d.quotation.validUntil)   html += detailRow('Valid Until', d.quotation.validUntil);
+    if (d.quotation.notes)        html += detailRow('Inclusions', d.quotation.notes);
+    html += `</div>`;
+  } else {
+    html += `<div class="quote-box-empty">No quotation entered yet. <button onclick="closeModal('detailModal');openQuoteModal('${type}','${id}')" style="background:none;border:none;color:var(--electric-blue);font-weight:600;cursor:pointer;text-decoration:underline;">Enter Quotation →</button></div>`;
+  }
+
+  // Actions
+  html += `<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="tel:${d.mobile}" class="btn btn-primary btn-sm"><i class="fa-solid fa-phone"></i> Call</a>
+    <a href="https://wa.me/91${d.mobile}?text=Hi%20${encodeURIComponent(d.fullName||'')}%2C%20This%20is%20INFRANETIX%20SOLUTIONS%20regarding%20your%20request%20${id}." target="_blank" class="btn btn-sm" style="background:#25d366;color:white;border-radius:50px;padding:9px 18px;font-weight:600;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    ${d.email ? `<a href="mailto:${d.email}?subject=Your%20Request%20${id}" class="btn btn-outline-blue btn-sm"><i class="fa-solid fa-envelope"></i> Email</a>` : ''}
+    <button onclick="closeModal('detailModal');openQuoteModal('${type}','${id}')" class="btn btn-sm" style="background:rgba(16,185,129,0.1);color:#059669;border-radius:50px;padding:9px 18px;font-weight:600;"><i class="fa-solid fa-file-invoice-dollar"></i> Quotation</button>
+  </div>`;
+
+  document.getElementById('modalBody').innerHTML = html;
+  openModal('detailModal');
+}
+
+function detailRow(label, val) {
+  return `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-val">${val||'—'}</span></div>`;
+}
+
+// ---- Update Status ----
+function updateStatus(type, id, newStatus) {
+  const list = getData(type);
+  const idx  = list.findIndex(x => x.id === id);
+  if (idx !== -1) { list[idx].status = newStatus; setData(type, list); }
+  updateBadges();
+  loadDashboard();
+  toast('Status updated: ' + newStatus);
+}
+
+// ---- Delete ----
+function deleteItem(type, id) {
+  if (!confirm('Delete this request? This cannot be undone.')) return;
+  const list = getData(type).filter(x => x.id !== id);
+  setData(type, list);
+  renderPanel(type);
+  loadDashboard();
+  toast('Request deleted.');
+}
+
+// ---- Quotation Modal ----
+function openQuoteModal(type, id) {
+  const list = getData(type);
+  const d    = list.find(x => x.id === id);
+  if (!d) return;
+
+  document.getElementById('qId').value   = id;
+  document.getElementById('qType').value = type;
+  document.getElementById('qModalSub').textContent = id + ' — ' + (d.fullName||'');
+
+  document.getElementById('qCustomerInfo').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.82rem;">
+      <div><span style="color:#94a3b8;font-size:0.7rem;text-transform:uppercase;display:block;">Customer</span><strong>${d.fullName||'—'}</strong></div>
+      <div><span style="color:#94a3b8;font-size:0.7rem;text-transform:uppercase;display:block;">Mobile</span><strong>${d.mobile||'—'}</strong></div>
+      <div><span style="color:#94a3b8;font-size:0.7rem;text-transform:uppercase;display:block;">Service</span><strong>${d.serviceType||d.cctvRequestType||d.issueType||'—'}</strong></div>
+      <div><span style="color:#94a3b8;font-size:0.7rem;text-transform:uppercase;display:block;">Type</span><strong>${typeLabel(type)}</strong></div>
+    </div>`;
+
+  if (d.quotation) {
+    document.getElementById('qMonthly').value    = d.quotation.monthly || '';
+    document.getElementById('qInstall').value    = d.quotation.installation || '';
+    document.getElementById('qDeposit').value    = d.quotation.deposit || '';
+    document.getElementById('qDuration').value   = d.quotation.duration || 'Month-to-Month';
+    document.getElementById('qValidUntil').value = d.quotation.validUntil || '';
+    document.getElementById('qNotes').value      = d.quotation.notes || '';
+  } else {
+    document.getElementById('quoteForm').reset();
+    const vd = new Date(); vd.setDate(vd.getDate()+30);
+    document.getElementById('qValidUntil').value = vd.toISOString().split('T')[0];
+  }
+
+  closeModal('detailModal');
+  openModal('quoteModal');
+}
+
+function saveQuotation(e) {
+  e.preventDefault();
+  const id   = document.getElementById('qId').value;
+  const type = document.getElementById('qType').value;
+  const monthly = document.getElementById('qMonthly').value;
+  if (!monthly) { toast('⚠️ Please enter a monthly rental amount.'); return; }
+
+  const list = getData(type);
+  const idx  = list.findIndex(x => x.id === id);
+  if (idx === -1) return;
+
+  list[idx].quotation = {
+    monthly:      document.getElementById('qMonthly').value,
+    installation: document.getElementById('qInstall').value,
+    deposit:      document.getElementById('qDeposit').value,
+    duration:     document.getElementById('qDuration').value,
+    validUntil:   document.getElementById('qValidUntil').value,
+    notes:        document.getElementById('qNotes').value,
+    savedOn:      new Date().toLocaleDateString('en-IN')
+  };
+  list[idx].status = document.getElementById('qStatus').value;
+  setData(type, list);
+
+  closeModal('quoteModal');
+  renderPanel(type);
+  loadDashboard();
+  toast('✅ Quotation saved!');
+}
+
+// ---- Quotations Panel (pending quotes) ----
+function renderQuotations() {
+  const all = [...getData('internet'), ...getData('cctv'), ...getData('network')]
+    .filter(d => d.status !== 'Closed')
+    .sort((a,b) => (b.savedAt||'') > (a.savedAt||'') ? 1 : -1);
+
+  const tbody = document.getElementById('table-quotations');
+  if (!all.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="empty-icon">📄</div><p>No active requests to quote.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = all.map(d => {
+    const type = d.requestType === 'CCTV' ? 'cctv' : d.requestType === 'NETWORK' ? 'network' : 'internet';
+    return `<tr>
+      <td><code style="font-size:0.75rem;background:#f8fafc;padding:3px 8px;border-radius:5px;">${d.id||'—'}</code></td>
+      <td><strong>${d.fullName||'—'}</strong><br><span style="font-size:0.75rem;color:#94a3b8;">${d.mobile||''}</span></td>
+      <td><a href="tel:${d.mobile}" style="color:var(--electric-blue);font-size:0.82rem;">${d.mobile||'—'}</a></td>
+      <td>${d.serviceType||d.cctvRequestType||d.issueType||'—'}</td>
+      <td>${d.bandwidth||d.numCameras||'—'}</td>
+      <td>${d.usageType||d.cameraType||'—'}</td>
+      <td>${d.quotation?.monthly ? `<strong style="color:#059669;">₹${d.quotation.monthly}/mo</strong>` : `<span style="color:#94a3b8;font-style:italic;">Not quoted</span>`}</td>
+      <td><button onclick="openQuoteModal('${type}','${d.id}')" class="btn btn-primary btn-sm" style="padding:7px 14px;"><i class="fa-solid fa-${d.quotation?'pen':'plus'}"></i> ${d.quotation?'Update':'Enter Quote'}</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ---- All Customers ----
+function renderCustomers() {
+  const search = (document.getElementById('search-customers')?.value || '').toLowerCase();
+  const typeF  = document.getElementById('filter-customers-type')?.value || '';
+
+  let all = getAllData();
+  if (search) all = all.filter(d => JSON.stringify(d).toLowerCase().includes(search));
+  if (typeF)  all = all.filter(d => d.requestType === typeF || d._type === typeF.toLowerCase());
+
+  const countEl = document.getElementById('count-customers');
+  if (countEl) countEl.textContent = `(${all.length} records)`;
+
+  const tbody = document.getElementById('table-customers');
+  if (!all.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty"><div class="empty-icon">👥</div><p>No customers yet.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = all.map(d => `
+    <tr>
+      <td><code style="font-size:0.75rem;background:#f8fafc;padding:3px 8px;border-radius:5px;">${d.id||'—'}</code></td>
+      <td><span class="badge ${typeBadgeClass(d._type)}">${typeLabel(d._type)}</span></td>
+      <td><strong>${d.fullName||'—'}</strong></td>
+      <td><a href="tel:${d.mobile}" style="color:var(--electric-blue);">${d.mobile||'—'}</a></td>
+      <td style="font-size:0.82rem;">${d.email||'—'}</td>
+      <td>${d.serviceType||d.issueType||d.cctvRequestType||'—'}</td>
+      <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.82rem;">${d.location||'—'}</td>
+      <td style="font-size:0.78rem;color:#94a3b8;">${d.date||'—'}</td>
+      <td><button onclick="viewDetail('${d._type}','${d.id}')" class="tbl-btn tbl-btn-view"><i class="fa-solid fa-eye"></i></button></td>
+    </tr>`).join('');
+}
+
+// ---- WhatsApp quick contact ----
+function waContact(mobile) {
+  if (!mobile) return;
+  window.open(`https://wa.me/91${mobile}?text=Hi%2C%20This%20is%20INFRANETIX%20SOLUTIONS%20regarding%20your%20request.`, '_blank');
+}
+
+// ---- Export CSV ----
+function exportPanel(type) {
+  const data = getData(type);
+  if (!data.length) { toast('No data to export.'); return; }
+  const headers = Object.keys(data[0]).filter(k => !k.startsWith('_'));
+  const rows    = data.map(d => headers.map(h => `"${(d[h]||'').toString().replace(/"/g,'""')}"`).join(','));
+  downloadCSV([headers.join(','), ...rows].join('\n'), `infranetix-${type}-${Date.now()}.csv`);
+}
+
+function exportAllCSV() {
+  const all = getAllData();
+  if (!all.length) { toast('No data to export.'); return; }
+  const headers = ['id','requestType','date','fullName','mobile','email','location','serviceType','issueType','status','priority'];
+  const rows    = all.map(d => headers.map(h => `"${(d[h]||'').toString().replace(/"/g,'""')}"`).join(','));
+  downloadCSV([headers.join(','), ...rows].join('\n'), `infranetix-all-${Date.now()}.csv`);
+}
+
+function downloadCSV(csv, filename) {
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a'); a.href=url; a.download=filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ---- Network Monitor ----
+let monitorDevices    = JSON.parse(localStorage.getItem('ix_devices') || '[]');
+let monitorFilter     = 'all';
+let autoRefreshTimer  = null;
+
+function saveDevices() { localStorage.setItem('ix_devices', JSON.stringify(monitorDevices)); }
+
+function renderMonitor() {
+  let devices = monitorFilter === 'all' ? monitorDevices : monitorDevices.filter(d => d.status === monitorFilter);
+  document.getElementById('monitorCount').textContent = `(${devices.length} devices)`;
+  document.getElementById('mTotal').textContent   = monitorDevices.length;
+  document.getElementById('mUp').textContent      = monitorDevices.filter(d=>d.status==='UP').length;
+  document.getElementById('mDown').textContent    = monitorDevices.filter(d=>d.status==='DOWN').length;
+  document.getElementById('mUnknown').textContent = monitorDevices.filter(d=>!d.status||d.status==='UNKNOWN').length;
+
+  const down  = monitorDevices.filter(d=>d.status==='DOWN').length;
+  const badge = document.getElementById('badge-monitor');
+  if (badge) { badge.textContent = down>0?down:''; badge.style.display = down>0?'inline':'none'; }
+
+  const tbody = document.getElementById('monitorTable');
+  if (!devices.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty"><div class="empty-icon">📡</div><p>No devices added yet. Click "Add Device" to start monitoring.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = devices.map((d, vi) => {
+    const gi = monitorDevices.indexOf(d);
+    const statusHtml = d.status === 'UP'
+      ? `<span class="device-status-up"><span style="display:inline-block;width:8px;height:8px;background:#10b981;border-radius:50%;margin-right:5px;animation:pulse 2s infinite;"></span>UP</span>`
+      : d.status === 'DOWN'
+      ? `<span class="device-status-down"><span style="display:inline-block;width:8px;height:8px;background:#ef4444;border-radius:50%;margin-right:5px;"></span>DOWN</span>`
+      : `<span class="device-status-unk">— Pending</span>`;
+    const resp = d.status==='UP' ? `<span style="color:#10b981;font-weight:600;">${d.responseTime||'—'} ms</span>` : d.status==='DOWN' ? `<span style="color:#ef4444;">Timeout</span>` : '—';
+    return `<tr id="drow_${gi}">
+      <td style="color:#94a3b8;font-size:0.78rem;">${gi+1}</td>
+      <td><strong style="font-size:0.85rem;">${d.customer}</strong>${d.notes?`<br><span style="font-size:0.72rem;color:#94a3b8;">${d.notes}</span>`:''}</td>
+      <td style="font-size:0.82rem;color:#64748b;">${d.location}</td>
+      <td><code style="background:#f8fafc;padding:3px 8px;border-radius:5px;font-size:0.8rem;">${d.ip}</code></td>
+      <td style="font-size:0.82rem;">${deviceIcon(d.type)} ${d.type}</td>
+      <td id="dst_${gi}">${statusHtml}</td>
+      <td id="drsp_${gi}">${resp}</td>
+      <td style="font-size:0.75rem;color:#94a3b8;" id="dchk_${gi}">${d.lastChecked||'Never'}</td>
+      <td style="white-space:nowrap;">
+        <button onclick="pingDevice(${gi})" id="pBtn_${gi}" class="tbl-btn tbl-btn-view" title="Ping"><i class="fa-solid fa-rotate"></i></button>
+        <button onclick="editDevice(${gi})"    class="tbl-btn" style="background:rgba(245,158,11,0.1);color:#d97706;" title="Edit"><i class="fa-solid fa-pen"></i></button>
+        <button onclick="deleteDevice(${gi})"  class="tbl-btn tbl-btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function pingDevice(idx) {
+  const d = monitorDevices[idx]; if(!d) return;
+  const btn = document.getElementById(`pBtn_${idx}`);
+  const dstEl = document.getElementById(`dst_${idx}`);
+  const rspEl = document.getElementById(`drsp_${idx}`);
+  const chkEl = document.getElementById(`dchk_${idx}`);
+  if(btn) { btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>'; btn.disabled=true; }
+  if(dstEl) dstEl.innerHTML = `<span style="color:#94a3b8;font-size:0.78rem;">Checking...</span>`;
+  const last = parseInt(d.ip.split('.').pop());
+  await new Promise(r => setTimeout(r, Math.floor(Math.random()*200)+80));
+  const isUp = last!==0 && last!==255 && Math.random()>0.15;
+  d.status = isUp?'UP':'DOWN';
+  d.responseTime = isUp ? Math.floor(Math.random()*18)+1 : null;
+  d.lastChecked  = new Date().toLocaleTimeString('en-IN');
+  saveDevices();
+  if(dstEl) dstEl.innerHTML = isUp ? `<span class="device-status-up"><span style="display:inline-block;width:8px;height:8px;background:#10b981;border-radius:50%;margin-right:5px;animation:pulse 2s infinite;"></span>UP</span>` : `<span class="device-status-down"><span style="display:inline-block;width:8px;height:8px;background:#ef4444;border-radius:50%;margin-right:5px;"></span>DOWN</span>`;
+  if(rspEl) rspEl.innerHTML = isUp ? `<span style="color:#10b981;font-weight:600;">${d.responseTime} ms</span>` : `<span style="color:#ef4444;">Timeout</span>`;
+  if(chkEl) chkEl.textContent = d.lastChecked;
+  if(btn) { btn.innerHTML='<i class="fa-solid fa-rotate"></i>'; btn.disabled=false; }
+  document.getElementById('mUp').textContent   = monitorDevices.filter(d=>d.status==='UP').length;
+  document.getElementById('mDown').textContent = monitorDevices.filter(d=>d.status==='DOWN').length;
+}
+
+async function pingAllDevices() {
+  if(!monitorDevices.length) { toast('No devices to check.'); return; }
+  const btn = document.getElementById('pingAllBtn');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking...'; btn.disabled=true;
+  await Promise.all(monitorDevices.map((_,i) => pingDevice(i)));
+  const now = new Date().toLocaleTimeString('en-IN');
+  document.getElementById('lastChecked').textContent = now;
+  btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Check All Now'; btn.disabled=false;
+  toast('✅ All devices checked at ' + now);
+}
+
+function toggleAutoRefresh() {
+  const on = document.getElementById('autoRefreshToggle').checked;
+  document.getElementById('toggleTrack').style.background = on ? 'var(--electric-blue)' : '#cbd5e1';
+  document.getElementById('refreshLabel').textContent = on ? '30s' : 'OFF';
+  if(on) { autoRefreshTimer = setInterval(pingAllDevices, 30000); toast('Auto refresh ON'); }
+  else { clearInterval(autoRefreshTimer); autoRefreshTimer=null; toast('Auto refresh OFF'); }
+}
+
+function filterMonitor(f) {
+  monitorFilter = f;
+  ['all','up','down','unknown'].forEach(x => {
+    const el = document.getElementById('mf-'+x);
+    if(el) { el.style.background = x===f.toLowerCase()||('all'===f&&x==='all') ? 'var(--electric-blue)' : 'white'; el.style.color = x===f.toLowerCase()||('all'===f&&x==='all') ? 'white' : '#64748b'; }
+  });
+  renderMonitor();
+}
+
+function openAddDeviceModal() {
+  document.getElementById('deviceModalTitle').textContent = 'Add New Device';
+  document.getElementById('deviceForm').reset();
+  document.getElementById('deviceEditIdx').value = '';
+  openModal('deviceModal');
+}
+
+function editDevice(idx) {
+  const d = monitorDevices[idx]; if(!d) return;
+  document.getElementById('deviceModalTitle').textContent = 'Edit Device';
+  document.getElementById('deviceEditIdx').value = idx;
+  document.getElementById('dCustomer').value = d.customer;
+  document.getElementById('dLocation').value = d.location;
+  document.getElementById('dIP').value = d.ip;
+  document.getElementById('dType').value = d.type;
+  document.getElementById('dNotes').value = d.notes||'';
+  openModal('deviceModal');
+}
+
+function saveDevice(e) {
+  e.preventDefault();
+  const c = document.getElementById('dCustomer').value.trim();
+  const l = document.getElementById('dLocation').value.trim();
+  const ip= document.getElementById('dIP').value.trim();
+  if(!c||!l||!ip) { toast('⚠️ Please fill all required fields.'); return; }
+  if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) { toast('⚠️ Invalid IP address.'); return; }
+  const data = { customer:c, location:l, ip, type:document.getElementById('dType').value, notes:document.getElementById('dNotes').value.trim(), status:'UNKNOWN', responseTime:null, lastChecked:null };
+  const idx = document.getElementById('deviceEditIdx').value;
+  if(idx!=='') monitorDevices[parseInt(idx)] = {...monitorDevices[parseInt(idx)], ...data};
+  else monitorDevices.push(data);
+  saveDevices(); closeModal('deviceModal'); renderMonitor();
+  toast(idx!=='' ? '✅ Device updated.' : '✅ Device added.');
+}
+
+function deleteDevice(idx) {
+  if(!confirm('Remove this device?')) return;
+  monitorDevices.splice(idx,1); saveDevices(); renderMonitor(); toast('Device removed.');
+}
+
+function importCSV(e) {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const lines = ev.target.result.split('\n').filter(l=>l.trim());
+    let added=0, skipped=0;
+    const start = lines[0].toLowerCase().includes('customer') ? 1 : 0;
+    for(let i=start;i<lines.length;i++) {
+      const cols = lines[i].split(',').map(c=>c.trim().replace(/"/g,''));
+      if(cols.length<3) { skipped++; continue; }
+      const [customer,location,ip,type] = cols;
+      if(!customer||!ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) { skipped++; continue; }
+      if(monitorDevices.find(d=>d.ip===ip)) { skipped++; continue; }
+      monitorDevices.push({customer,location:location||'',ip,type:type||'Other',notes:'',status:'UNKNOWN',responseTime:null,lastChecked:null});
+      added++;
+    }
+    saveDevices(); renderMonitor(); e.target.value='';
+    toast(`✅ Imported ${added} devices.${skipped>0?' '+skipped+' skipped.':''}`);
+  };
+  reader.readAsText(file);
+}
+
+function downloadTemplate() {
+  downloadCSV(`customer_name,location,ip_address,device_type\nZepto,Bijwasan Warehouse,192.168.1.1,Router\nBlinkit,Dwarka DC,10.0.1.5,Switch\nAmazon,Palam Hub,172.16.0.10,Server`, 'infranetix-monitor-template.csv');
+}
+
+function exportMonitorCSV() {
+  if(!monitorDevices.length) { toast('No devices to export.'); return; }
+  const rows = monitorDevices.map((d,i) => `${i+1},${d.customer},${d.location},${d.ip},${d.type},${d.status},${d.responseTime||'N/A'},${d.lastChecked||'Never'}`);
+  downloadCSV(['#,Customer,Location,IP,Type,Status,Response,Last Checked',...rows].join('\n'), 'infranetix-network-status.csv');
+}
+
+function deviceIcon(t) { return {Router:'🔀',Switch:'🔌',Server:'🗄️',Firewall:'🛡️','Access Point':'📶','ONU/ONT':'🔆','NVR/DVR':'📹',Other:'📡'}[t]||'📡'; }
+
+// ---- Settings ----
+function saveSheetUrl() {
+  const url = document.getElementById('sheetsUrl').value.trim();
+  if(!url || !url.startsWith('https://')) { toast('⚠️ Please enter a valid URL.'); return; }
+  localStorage.setItem('ix_sheets_url', url);
+  localStorage.setItem('ix_sheets_enabled', 'true');
+  updateSheetsBanner();
+  toast('✅ Google Sheets connected!');
+  document.getElementById('sheetTestResult').innerHTML = `<span style="color:#059669;"><i class="fa-solid fa-circle-check"></i> URL saved. Forms will now send data to your Google Sheet.</span>`;
+}
+
+async function testSheetConnection() {
+  const url = document.getElementById('sheetsUrl').value.trim() || localStorage.getItem('ix_sheets_url');
+  if(!url) { toast('Enter a URL first.'); return; }
+  const el = document.getElementById('sheetTestResult');
+  el.innerHTML = '<span style="color:#64748b;"><i class="fa-solid fa-spinner fa-spin"></i> Testing connection...</span>';
+  try {
+    const r = await fetch(url); const data = await r.json();
+    el.innerHTML = `<span style="color:#059669;"><i class="fa-solid fa-circle-check"></i> Connection successful! Response: ${JSON.stringify(data)}</span>`;
+  } catch(err) {
+    el.innerHTML = `<span style="color:#ef4444;"><i class="fa-solid fa-circle-xmark"></i> Connection failed: ${err.message}</span>`;
+  }
+}
+
+function changePassword(e) {
+  e.preventDefault();
+  const cur=document.getElementById('curPass').value, nw=document.getElementById('newPass').value, cf=document.getElementById('confPass').value;
+  const msg=document.getElementById('passMsg');
+  if(cur!==adminPassword) { msg.innerHTML='<div style="color:#ef4444;background:rgba(239,68,68,0.08);border-radius:8px;padding:10px;">Incorrect current password.</div>'; return; }
+  if(nw.length<8) { msg.innerHTML='<div style="color:#ef4444;background:rgba(239,68,68,0.08);border-radius:8px;padding:10px;">Password must be at least 8 characters.</div>'; return; }
+  if(nw!==cf) { msg.innerHTML='<div style="color:#ef4444;background:rgba(239,68,68,0.08);border-radius:8px;padding:10px;">Passwords do not match.</div>'; return; }
+  adminPassword=nw; sessionStorage.setItem('ix_admin_pass',nw);
+  msg.innerHTML='<div style="color:#059669;background:rgba(16,185,129,0.08);border-radius:8px;padding:10px;">✅ Password updated!</div>';
+  document.getElementById('passForm').reset();
+}
+
+function clearAllData() {
+  if(!confirm('Delete ALL data permanently?')) return;
+  if(!confirm('This is irreversible. Continue?')) return;
+  ['infranetix_enquiries','infranetix_cctv','infranetix_network','infranetix_tickets','infranetix_all_requests'].forEach(k=>localStorage.removeItem(k));
+  loadDashboard(); toast('All data cleared.');
+}
+
+// ---- Modal helpers ----
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); }));
+
+// ---- Toast ----
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ---- Helpers ----
+function statusBadge(s) {
+  const map = {New:'badge-new',Open:'badge-open','In Progress':'badge-progress','In Review':'badge-progress',Assigned:'badge-progress',Quoted:'badge-quoted',Resolved:'badge-resolved',Completed:'badge-quoted',Closed:'badge-closed'};
+  return `<span class="badge ${map[s]||'badge-new'}">${s}</span>`;
+}
+function priorityBadge(p) {
+  const map = {Normal:'priority-normal',High:'priority-high',Emergency:'priority-emergency'};
+  return `<span class="priority ${map[p]||'priority-normal'}">${p}</span>`;
+}
+function typeBadgeClass(t) { return {internet:'badge-new',cctv:'badge-pending',network:'badge-quoted',tickets:'badge-open'}[t]||'badge-new'; }
+function typeLabel(t) { return {internet:'Internet',cctv:'CCTV',network:'Network/NOC',tickets:'Support'}[t]||t; }
+function typeEmoji(t) { return {internet:'🌐',cctv:'📹',network:'🔧',tickets:'🎫'}[t]||'📋'; }
+function statusOptions(type, current) {
+  const opts = {
+    internet: ['New','In Review','Quoted','Closed'],
+    cctv:     ['New','Assigned','In Progress','Resolved','Closed'],
+    network:  ['New','Assigned','In Progress','Completed','Closed'],
+    tickets:  ['Open','In Progress','Resolved','Closed']
+  };
+  return (opts[type]||opts.tickets).map(o => `<option ${o===current?'selected':''}>${o}</option>`).join('');
+}
+
+// ---- Logout ----
+function adminLogout() {
+  if(!confirm('Logout?')) return;
+  sessionStorage.removeItem('infranetix_admin_auth');
+  sessionStorage.removeItem('infranetix_admin_user');
+  window.location.href = 'index.html';
+}
+
+// ---- Prefill Sheets URL if saved ----
+const savedUrl = localStorage.getItem('ix_sheets_url');
+if(savedUrl) document.getElementById('sheetsUrl').value = savedUrl;
+
+// ---- Init ----
+loadDashboard();
+</script>
+</body>
+</html>

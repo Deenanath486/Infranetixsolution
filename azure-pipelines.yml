@@ -1,0 +1,177 @@
+# ============================================================
+# INFRANETIX SOLUTIONS — Azure DevOps CI/CD Pipeline
+# Trigger: Push to main branch
+# Deploy: Netlify (static site)
+# ============================================================
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    exclude:
+      - README.md
+      - .gitignore
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  siteName: 'infranetix-solutions'
+  netlifyUrl: 'https://venerable-kangaroo-7c84c3.netlify.app'
+
+stages:
+
+# ============================================================
+# STAGE 1 — BUILD & VALIDATE
+# ============================================================
+- stage: Build
+  displayName: 'Build & Validate'
+  jobs:
+  - job: Validate
+    displayName: 'Validate HTML & Assets'
+    steps:
+
+    - task: CopyFiles@2
+      displayName: 'Copy all site files to staging'
+      inputs:
+        SourceFolder: '$(System.DefaultWorkingDirectory)'
+        Contents: |
+          **/*.html
+          **/*.css
+          **/*.js
+          **/*.svg
+          **/*.png
+          **/*.jpg
+          **/*.ico
+          sitemap.xml
+          robots.txt
+          netlify.toml
+          _redirects
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/site'
+
+    - script: |
+        echo "============================================"
+        echo " INFRANETIX SOLUTIONS — Build Summary"
+        echo "============================================"
+        echo "Branch : $(Build.SourceBranchName)"
+        echo "Commit : $(Build.SourceVersion)"
+        echo "By     : $(Build.RequestedFor)"
+        echo "Date   : $(date)"
+        echo ""
+        echo "--- HTML Files ---"
+        find $(Build.ArtifactStagingDirectory)/site -name "*.html" | sort
+        echo ""
+        echo "--- JS Files ---"
+        find $(Build.ArtifactStagingDirectory)/site -name "*.js" | sort
+        echo ""
+        echo "--- CSS Files ---"
+        find $(Build.ArtifactStagingDirectory)/site -name "*.css" | sort
+        echo ""
+        echo "--- Total Files ---"
+        find $(Build.ArtifactStagingDirectory)/site -type f | wc -l
+      displayName: 'Print build summary'
+
+    - script: |
+        echo "Checking required files..."
+        REQUIRED=(
+          "index.html"
+          "broadband.html"
+          "leased-line.html"
+          "enterprise.html"
+          "services.html"
+          "cctv.html"
+          "about.html"
+          "contact.html"
+          "support.html"
+          "quote.html"
+          "admin/index.html"
+          "admin/dashboard.html"
+          "assets/css/style.css"
+          "assets/js/main.js"
+          "assets/js/chatbot.js"
+          "assets/js/sheets-config.js"
+          "assets/images/logo.svg"
+          "assets/images/logo-white.svg"
+        )
+        MISSING=0
+        for f in "${REQUIRED[@]}"; do
+          if [ -f "$(Build.ArtifactStagingDirectory)/site/$f" ]; then
+            echo "  ✅ $f"
+          else
+            echo "  ❌ MISSING: $f"
+            MISSING=$((MISSING+1))
+          fi
+        done
+        if [ $MISSING -gt 0 ]; then
+          echo ""
+          echo "❌ $MISSING required file(s) missing! Build failed."
+          exit 1
+        else
+          echo ""
+          echo "✅ All required files present."
+        fi
+      displayName: 'Validate required files'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish site artifact'
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/site'
+        ArtifactName: 'infranetix-site'
+        publishLocation: 'Container'
+
+# ============================================================
+# STAGE 2 — DEPLOY TO NETLIFY
+# ============================================================
+- stage: Deploy
+  displayName: 'Deploy to Netlify'
+  dependsOn: Build
+  condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'main'))
+  jobs:
+  - deployment: DeployNetlify
+    displayName: 'Deploy to Netlify'
+    environment: 'production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+
+          - task: DownloadBuildArtifacts@1
+            displayName: 'Download site artifact'
+            inputs:
+              buildType: 'current'
+              downloadType: 'single'
+              artifactName: 'infranetix-site'
+              downloadPath: '$(System.ArtifactsDirectory)'
+
+          - script: |
+              npm install -g netlify-cli
+            displayName: 'Install Netlify CLI'
+
+          - script: |
+              netlify deploy \
+                --dir=$(System.ArtifactsDirectory)/infranetix-site \
+                --site=$(NETLIFY_SITE_ID) \
+                --auth=$(NETLIFY_AUTH_TOKEN) \
+                --prod \
+                --message="Deployed from Azure DevOps — Commit: $(Build.SourceVersion) by $(Build.RequestedFor)"
+            displayName: 'Deploy to Netlify (Production)'
+            env:
+              NETLIFY_AUTH_TOKEN: $(NETLIFY_AUTH_TOKEN)
+              NETLIFY_SITE_ID: $(NETLIFY_SITE_ID)
+
+          - script: |
+              echo "============================================"
+              echo " ✅ DEPLOYMENT SUCCESSFUL!"
+              echo "============================================"
+              echo " Site URL : $(netlifyUrl)"
+              echo " Branch   : $(Build.SourceBranchName)"
+              echo " Commit   : $(Build.SourceVersion)"
+              echo " Build ID : $(Build.BuildId)"
+              echo "============================================"
+            displayName: 'Deployment success message'

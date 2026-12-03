@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="INFRANETIX SOLUTIONS – CCTV Installation, NOC Support, Server Installation, Network Monitoring, Structured Cabling and IT Consulting services in Delhi NCR." />
+  <title>Additional Services | INFRANETIX SOLUTIONS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/logo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo" style="text-decoration:none;"><img src="assets/images/logo-white.svg" alt="INFRANETIX SOLUTIONS" style="height:46px;width:auto;object-fit:contain;" /></a>
+    <div class="navbar-menu">
+      <a href="index.html">Home</a>
+      <a href="broadband.html">Broadband</a>
+      <a href="leased-line.html">Leased Line</a>
+      <a href="enterprise.html">Enterprise</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="support.html">Support</a>
+    </div>
+    <div class="navbar-cta"><a href="quote.html" class="btn btn-primary btn-sm">Get a Quote</a></div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="broadband.html">📶 Home Broadband</a>
+  <a href="leased-line.html">🔗 Dedicated Leased Line</a>
+  <a href="enterprise.html">🏢 Enterprise Solutions</a>
+  <a href="services.html">🛠️ Additional Services</a>
+  <a href="about.html">ℹ️ About Us</a>
+  <a href="contact.html">📞 Contact Us</a>
+  <a href="support.html">🛠️ Support</a>
+  <a href="quote.html" class="btn btn-primary">Get a Custom Quote</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.7rem"></i>
+      <span>Additional Services</span>
+    </div>
+    <h1>Additional <span style="color:var(--cyan)">IT Services</span></h1>
+    <p>Beyond internet — complete technology infrastructure solutions for your home and business.</p>
+  </div>
+</section>
+
+<!-- SERVICES OVERVIEW CARDS -->
+<section class="section-pad bg-gray">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:64px;" class="animate-on-scroll">
+      <a href="#cctv" style="text-decoration:none;">
+        <div style="background:white;border-radius:var(--border-radius);padding:18px 20px;display:flex;align-items:center;gap:12px;border:1px solid var(--gray-mid);transition:var(--transition);" onmouseover="this.style.borderColor='var(--electric-blue)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--gray-mid)';this.style.transform=''">
+          <span style="font-size:1.6rem;">📹</span>
+          <span style="font-weight:600;color:var(--dark-text);font-size:0.9rem;">CCTV Surveillance</span>
+        </div>
+      </a>
+      <a href="#noc" style="text-decoration:none;">
+        <div style="background:white;border-radius:var(--border-radius);padding:18px 20px;display:flex;align-items:center;gap:12px;border:1px solid var(--gray-mid);transition:var(--transition);" onmouseover="this.style.borderColor='var(--electric-blue)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--gray-mid)';this.style.transform=''">
+          <span style="font-size:1.6rem;">🖥️</span>
+          <span style="font-weight:600;color:var(--dark-text);font-size:0.9rem;">NOC Support</span>
+        </div>
+      </a>
+      <a href="#server" style="text-decoration:none;">
+        <div style="background:white;border-radius:var(--border-radius);padding:18px 20px;display:flex;align-items:center;gap:12px;border:1px solid var(--gray-mid);transition:var(--transition);" onmouseover="this.style.borderColor='var(--electric-blue)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--gray-mid)';this.style.transform=''">
+          <span style="font-size:1.6rem;">🗄️</span>
+          <span style="font-weight:600;color:var(--dark-text);font-size:0.9rem;">Server Installation</span>
+        </div>
+      </a>
+      <a href="#monitoring" style="text-decoration:none;">
+        <div style="background:white;border-radius:var(--border-radius);padding:18px 20px;display:flex;align-items:center;gap:12px;border:1px solid var(--gray-mid);transition:var(--transition);" onmouseover="this.style.borderColor='var(--electric-blue)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--gray-mid)';this.style.transform=''">
+          <span style="font-size:1.6rem;">📊</span>
+          <span style="font-weight:600;color:var(--dark-text);font-size:0.9rem;">Network Monitoring</span>
+        </div>
+      </a>
+      <a href="#cabling" style="text-decoration:none;">
+        <div style="background:white;border-radius:var(--border-radius);padding:18px 20px;display:flex;align-items:center;gap:12px;border:1px solid var(--gray-mid);transition:var(--transition);" onmouseover="this.style.borderColor='var(--electric-blue)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--gray-mid)';this.style.transform=''">
+          <span style="font-size:1.6rem;">🔌</span>
+          <span style="font-weight:600;color:var(--dark-text);font-size:0.9rem;">Structured Cabling</span>
+        </div>
+      </a>
+      <a href="#consulting" style="text-decoration:none;">
+        <div style="background:white;border-radius:var(--border-radius);padding:18px 20px;display:flex;align-items:center;gap:12px;border:1px solid var(--gray-mid);transition:var(--transition);" onmouseover="this.style.borderColor='var(--electric-blue)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--gray-mid)';this.style.transform=''">
+          <span style="font-size:1.6rem;">☁️</span>
+          <span style="font-weight:600;color:var(--dark-text);font-size:0.9rem;">IT Consulting</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CCTV ===== -->
+<section class="section-pad" id="cctv">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+      <div class="animate-on-scroll">
+        <div class="section-heading" style="text-align:left;margin-bottom:28px;">
+          <div class="tag">Security</div>
+          <h2>CCTV <span>Surveillance Systems</span></h2>
+        </div>
+        <p style="color:var(--gray-text);margin-bottom:20px;line-height:1.9;">Professional CCTV installation for offices, warehouses, retail stores, and residential complexes. We supply, install, and configure complete surveillance systems with remote viewing capability.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>HD & 4K IP Cameras</h4><p>Crystal clear video quality — indoor and outdoor, day and night vision.</p></div></div>
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>DVR / NVR Setup</h4><p>Complete recording system with 7–90 day storage configuration.</p></div></div>
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>Remote Mobile Viewing</h4><p>Monitor your premises from anywhere via smartphone app.</p></div></div>
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>AMC & Maintenance</h4><p>Annual maintenance contracts for uninterrupted surveillance coverage.</p></div></div>
+        </div>
+        <a href="quote.html" class="btn btn-primary" style="margin-top:24px;"><i class="fa-solid fa-file-invoice"></i> Get CCTV Quote</a>
+      </div>
+      <div class="animate-on-scroll" style="animation-delay:0.2s;">
+        <div style="background:var(--gradient-hero);border-radius:var(--border-radius-lg);padding:40px;">
+          <h3 style="color:white;margin-bottom:24px;">What We Install</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="background:rgba(255,255,255,0.07);border-radius:var(--border-radius);padding:20px;text-align:center;">
+              <div style="font-size:2rem;margin-bottom:8px;">📷</div>
+              <div style="color:white;font-weight:600;font-size:0.88rem;">Dome Cameras</div>
+              <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;margin-top:4px;">Indoor ceiling mount</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:var(--border-radius);padding:20px;text-align:center;">
+              <div style="font-size:2rem;margin-bottom:8px;">🎥</div>
+              <div style="color:white;font-weight:600;font-size:0.88rem;">Bullet Cameras</div>
+              <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;margin-top:4px;">Outdoor long range</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:var(--border-radius);padding:20px;text-align:center;">
+              <div style="font-size:2rem;margin-bottom:8px;">🔄</div>
+              <div style="color:white;font-weight:600;font-size:0.88rem;">PTZ Cameras</div>
+              <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;margin-top:4px;">Pan tilt zoom control</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:var(--border-radius);padding:20px;text-align:center;">
+              <div style="font-size:2rem;margin-bottom:8px;">🌙</div>
+              <div style="color:white;font-weight:600;font-size:0.88rem;">Night Vision</div>
+              <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;margin-top:4px;">IR / starlight sensors</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOC SUPPORT ===== -->
+<section class="section-pad bg-navy" id="noc">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+      <div class="animate-on-scroll">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--border-radius);padding:24px;text-align:center;">
+            <div style="font-size:2.5rem;font-weight:800;color:var(--cyan);font-family:'Poppins',sans-serif;">24/7</div>
+            <div style="color:rgba(255,255,255,0.65);font-size:0.82rem;margin-top:4px;">Round the Clock</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--border-radius);padding:24px;text-align:center;">
+            <div style="font-size:2.5rem;font-weight:800;color:var(--cyan);font-family:'Poppins',sans-serif;">&lt;15m</div>
+            <div style="color:rgba(255,255,255,0.65);font-size:0.82rem;margin-top:4px;">Alert Response Time</div>
+          </div>
+          <div style="background:var(--gradient-blue);border-radius:var(--border-radius);padding:24px;text-align:center;grid-column:span 2;">
+            <div style="font-size:2rem;font-weight:800;color:white;font-family:'Poppins',sans-serif;">99.9% Uptime</div>
+            <div style="color:rgba(255,255,255,0.85);font-size:0.88rem;margin-top:4px;">Guaranteed with NOC Support</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--border-radius);padding:24px;text-align:center;">
+            <div style="font-size:2.5rem;font-weight:800;color:var(--cyan);font-family:'Poppins',sans-serif;">L1-L3</div>
+            <div style="color:rgba(255,255,255,0.65);font-size:0.82rem;margin-top:4px;">Support Levels</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--border-radius);padding:24px;text-align:center;">
+            <div style="font-size:2.5rem;font-weight:800;color:var(--cyan);font-family:'Poppins',sans-serif;">Real</div>
+            <div style="color:rgba(255,255,255,0.65);font-size:0.82rem;margin-top:4px;">Time Dashboards</div>
+          </div>
+        </div>
+      </div>
+      <div class="animate-on-scroll" style="animation-delay:0.2s;">
+        <div class="section-heading white" style="text-align:left;margin-bottom:28px;">
+          <div class="tag">Operations</div>
+          <h2 style="color:white;">NOC <span style="color:var(--cyan)">Support Services</span></h2>
+        </div>
+        <p style="color:rgba(255,255,255,0.7);margin-bottom:24px;line-height:1.9;">Our Network Operations Center provides round-the-clock monitoring, incident management, and proactive network support. We become your extended IT team — detecting and resolving issues before they impact your business.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.8);font-size:0.9rem;"><span style="color:var(--cyan);font-size:1.1rem;">✅</span> Real-time network device monitoring</div>
+          <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.8);font-size:0.9rem;"><span style="color:var(--cyan);font-size:1.1rem;">✅</span> Automated alerts via SMS / Email / WhatsApp</div>
+          <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.8);font-size:0.9rem;"><span style="color:var(--cyan);font-size:1.1rem;">✅</span> Incident logging and ticket management</div>
+          <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.8);font-size:0.9rem;"><span style="color:var(--cyan);font-size:1.1rem;">✅</span> Monthly uptime and performance reports</div>
+          <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.8);font-size:0.9rem;"><span style="color:var(--cyan);font-size:1.1rem;">✅</span> Dedicated NOC engineer for enterprise clients</div>
+        </div>
+        <a href="quote.html" class="btn btn-primary" style="margin-top:28px;"><i class="fa-solid fa-file-invoice"></i> Get NOC Support Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVER INSTALLATION ===== -->
+<section class="section-pad" id="server">
+  <div class="container">
+    <div class="section-heading animate-on-scroll">
+      <div class="tag">Infrastructure</div>
+      <h2>Server <span>Installation Services</span></h2>
+      <p>End-to-end server procurement, installation, and configuration for businesses of all sizes.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+      <div class="service-card animate-on-scroll">
+        <div class="service-card-icon">🗄️</div>
+        <h3>Physical Server Setup</h3>
+        <p>Rack and stack servers in your data center or server room. Power, cooling, cabling, and labeling — done professionally.</p>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.1s">
+        <div class="service-card-icon">💻</div>
+        <h3>OS & Software Config</h3>
+        <p>Windows Server, Linux (Ubuntu/CentOS/RHEL), VMware, Hyper-V installation and configuration as per your requirements.</p>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.2s">
+        <div class="service-card-icon">☁️</div>
+        <h3>Virtualization</h3>
+        <p>VMware vSphere, Microsoft Hyper-V, and KVM virtualization setup. Maximize your hardware investment with VMs.</p>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.3s">
+        <div class="service-card-icon">💾</div>
+        <h3>Storage & Backup</h3>
+        <p>NAS, SAN storage configuration. Automated backup solutions using Veeam, Acronis, or native OS tools.</p>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.4s">
+        <div class="service-card-icon">🔒</div>
+        <h3>Security Hardening</h3>
+        <p>Post-installation security configuration — firewall rules, patch management, user access control, and audit logging.</p>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.5s">
+        <div class="service-card-icon">🔧</div>
+        <h3>AMC & Support</h3>
+        <p>Annual maintenance contracts for servers. Hardware fault diagnosis, OS updates, performance tuning, and emergency support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NETWORK MONITORING ===== -->
+<section class="section-pad bg-gray" id="monitoring">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+      <div class="animate-on-scroll">
+        <div class="section-heading" style="text-align:left;margin-bottom:28px;">
+          <div class="tag">Monitoring</div>
+          <h2>Network <span>Monitoring Solutions</span></h2>
+        </div>
+        <p style="color:var(--gray-text);margin-bottom:24px;line-height:1.9;">Continuous, automated monitoring of your entire network infrastructure — routers, switches, servers, links, and applications. Know about problems before your users do.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>Device Uptime Monitoring</h4><p>ICMP ping, SNMP, and agent-based monitoring for all network devices.</p></div></div>
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>Bandwidth Utilization</h4><p>Real-time and historical bandwidth graphs for all links and interfaces.</p></div></div>
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>Alert & Escalation</h4><p>Instant SMS, email, WhatsApp alerts when any device or link goes down.</p></div></div>
+          <div class="feature-item"><div class="check"><i class="fa-solid fa-check"></i></div><div class="feature-item-content"><h4>Monthly Reports</h4><p>Detailed PDF reports with uptime statistics, incident logs, and SLA compliance.</p></div></div>
+        </div>
+        <a href="quote.html" class="btn btn-primary" style="margin-top:24px;"><i class="fa-solid fa-file-invoice"></i> Get Monitoring Quote</a>
+      </div>
+      <div class="animate-on-scroll" style="animation-delay:0.2s;">
+        <!-- Mini monitoring preview -->
+        <div style="background:var(--navy);border-radius:var(--border-radius-lg);padding:28px;font-family:'Inter',monospace;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <div style="width:12px;height:12px;background:#ef4444;border-radius:50%;"></div>
+            <div style="width:12px;height:12px;background:#f59e0b;border-radius:50%;"></div>
+            <div style="width:12px;height:12px;background:#10b981;border-radius:50%;"></div>
+            <span style="color:rgba(255,255,255,0.4);font-size:0.78rem;margin-left:8px;">Network Status</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 14px;">
+              <div>
+                <div style="color:white;font-size:0.85rem;font-weight:600;">Core Router — Delhi HQ</div>
+                <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;">192.168.1.1 • Response: 2ms</div>
+              </div>
+              <span style="background:rgba(16,185,129,0.15);color:#10b981;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:700;">● UP</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 14px;">
+              <div>
+                <div style="color:white;font-size:0.85rem;font-weight:600;">Zepto Warehouse Link</div>
+                <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;">10.0.1.1 • Response: 4ms</div>
+              </div>
+              <span style="background:rgba(16,185,129,0.15);color:#10b981;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:700;">● UP</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 14px;">
+              <div>
+                <div style="color:white;font-size:0.85rem;font-weight:600;">Blinkit DC Switch</div>
+                <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;">10.0.2.5 • Timeout</div>
+              </div>
+              <span style="background:rgba(239,68,68,0.15);color:#ef4444;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:700;">● DOWN</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 14px;">
+              <div>
+                <div style="color:white;font-size:0.85rem;font-weight:600;">Well-versed Health Server</div>
+                <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;">172.16.0.10 • Response: 8ms</div>
+              </div>
+              <span style="background:rgba(16,185,129,0.15);color:#10b981;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:700;">● UP</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 14px;">
+              <div>
+                <div style="color:white;font-size:0.85rem;font-weight:600;">Z-tech Office Router</div>
+                <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;">10.0.5.1 • Response: 3ms</div>
+              </div>
+              <span style="background:rgba(16,185,129,0.15);color:#10b981;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:700;">● UP</span>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;font-size:0.75rem;color:rgba(255,255,255,0.4);">
+            <span>Last checked: just now</span>
+            <span style="color:#10b981;">4 UP &nbsp;|&nbsp; <span style="color:#ef4444;">1 DOWN</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRUCTURED CABLING ===== -->
+<section class="section-pad" id="cabling">
+  <div class="container">
+    <div class="section-heading animate-on-scroll">
+      <div class="tag">Cabling</div>
+      <h2>Structured <span>Cabling Solutions</span></h2>
+      <p>Clean, certified, and future-proof network cabling for offices, data centers, and campuses.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;" class="animate-on-scroll">
+      <div style="background:white;border-radius:var(--border-radius-lg);padding:28px 24px;text-align:center;border:1px solid var(--gray-mid);box-shadow:var(--shadow-sm);transition:var(--transition);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-lg)'" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)'">
+        <div style="font-size:2.5rem;margin-bottom:14px;">🟡</div>
+        <h4 style="margin-bottom:8px;font-size:0.95rem;">Cat6 / Cat6A</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;">Up to 10 Gbps LAN cabling for offices and server rooms</p>
+      </div>
+      <div style="background:white;border-radius:var(--border-radius-lg);padding:28px 24px;text-align:center;border:1px solid var(--gray-mid);box-shadow:var(--shadow-sm);transition:var(--transition);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-lg)'" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)'">
+        <div style="font-size:2.5rem;margin-bottom:14px;">🔵</div>
+        <h4 style="margin-bottom:8px;font-size:0.95rem;">Fiber Optic</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;">Single-mode & multi-mode fiber for backbone and long-distance runs</p>
+      </div>
+      <div style="background:white;border-radius:var(--border-radius-lg);padding:28px 24px;text-align:center;border:1px solid var(--gray-mid);box-shadow:var(--shadow-sm);transition:var(--transition);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-lg)'" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)'">
+        <div style="font-size:2.5rem;margin-bottom:14px;">🗂️</div>
+        <h4 style="margin-bottom:8px;font-size:0.95rem;">Patch Panels & Racks</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;">Neat rack management with labeled patch panels and cable trays</p>
+      </div>
+      <div style="background:white;border-radius:var(--border-radius-lg);padding:28px 24px;text-align:center;border:1px solid var(--gray-mid);box-shadow:var(--shadow-sm);transition:var(--transition);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-lg)'" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)'">
+        <div style="font-size:2.5rem;margin-bottom:14px;">📋</div>
+        <h4 style="margin-bottom:8px;font-size:0.95rem;">Certified Testing</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;">Fluke testing and certification report for every installed cable</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IT CONSULTING ===== -->
+<section class="section-pad bg-navy" id="consulting">
+  <div class="container">
+    <div class="section-heading white animate-on-scroll">
+      <div class="tag">Consulting</div>
+      <h2>Cloud & IT <span style="color:var(--cyan)">Consulting</span></h2>
+      <p>Strategic technology guidance to help your business grow efficiently and securely.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;" class="animate-on-scroll">
+      <div class="benefit-item" style="flex-direction:column;gap:14px;text-align:center;">
+        <div class="benefit-icon" style="margin:0 auto;">☁️</div>
+        <div><h4 style="color:white;">Cloud Migration</h4><p>AWS, Azure, Google Cloud — we plan and execute your migration with minimal downtime.</p></div>
+      </div>
+      <div class="benefit-item" style="flex-direction:column;gap:14px;text-align:center;">
+        <div class="benefit-icon" style="margin:0 auto;">🏗️</div>
+        <div><h4 style="color:white;">IT Infrastructure Design</h4><p>End-to-end network and infrastructure architecture design tailored to your business scale.</p></div>
+      </div>
+      <div class="benefit-item" style="flex-direction:column;gap:14px;text-align:center;">
+        <div class="benefit-icon" style="margin:0 auto;">🔒</div>
+        <div><h4 style="color:white;">Security Audit</h4><p>Network and IT security assessment — identify vulnerabilities and get a remediation roadmap.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner animate-on-scroll">
+      <h2>Need Any of These Services?</h2>
+      <p>All services are custom-quoted based on your requirements. No fixed packages — get exactly what you need at the right price.</p>
+      <div class="cta-btns">
+        <a href="quote.html" class="btn btn-white btn-lg"><i class="fa-solid fa-file-invoice"></i> Request a Custom Quote</a>
+        <a href="tel:7992297991" class="btn btn-outline btn-lg"><i class="fa-solid fa-phone"></i> Call: 7992297991</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" style="text-decoration:none;display:inline-block;margin-bottom:16px;"><img src="assets/images/logo-white.svg" alt="INFRANETIX SOLUTIONS" style="height:52px;width:auto;object-fit:contain;" /></a>
+        <p>High-speed internet and complete IT infrastructure services across Delhi NCR.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/917992297991" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="mailto:info@infranetixsolution.in" class="social-btn"><i class="fa-solid fa-envelope"></i></a>
+          <a href="tel:7992297991" class="social-btn"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="gstin-badge">GSTIN: 07APFPY5655K1Z5</div>
+      </div>
+      <div class="footer-col"><h5>Services</h5><div class="footer-links">
+        <a href="broadband.html">Home Broadband</a>
+        <a href="leased-line.html">Dedicated Leased Line</a>
+        <a href="enterprise.html">Enterprise Solutions</a>
+        <a href="services.html#cctv">CCTV Installation</a>
+        <a href="services.html#noc">NOC Support</a>
+        <a href="services.html#server">Server Installation</a>
+      </div></div>
+      <div class="footer-col"><h5>Quick Links</h5><div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="quote.html">Get a Quote</a>
+      </div></div>
+      <div class="footer-col"><h5>Contact</h5>
+        <div class="footer-contact-items">
+          <div class="footer-contact-item"><i class="fa-solid fa-phone fi"></i><div>
+            <a href="tel:+919411421971" style="color:rgba(255,255,255,0.55);display:block;"><strong style="color:rgba(255,255,255,0.75);">Vijay Yadav (CEO)</strong></a>
+            <a href="tel:+919411421971" style="color:rgba(255,255,255,0.55);">+91 94114 21971</a><br/>
+            <a href="tel:+917992297991" style="color:rgba(255,255,255,0.55);display:block;margin-top:6px;"><strong style="color:rgba(255,255,255,0.75);">Mantu Kumar (MD)</strong></a>
+            <a href="tel:+917992297991" style="color:rgba(255,255,255,0.55);">+91 79922 97991</a>
+          </div></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope fi"></i><a href="mailto:info@infranetixsolution.in">info@infranetixsolution.in</a></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot fi"></i><span>H.No. 694, Bijwasan, New Delhi-61</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 INFRANETIX SOLUTIONS. All Rights Reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,0.3);text-align:center;">
+        Designed &amp; Developed by 
+        <a href="tel:+918960684405" style="color:rgba(255,255,255,0.45);font-weight:600;transition:var(--transition);" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='rgba(255,255,255,0.45)'">Deenanath Yadav</a>
+        &nbsp;|&nbsp;
+        <a href="mailto:deenanathyadav106@gmail.com" style="color:rgba(255,255,255,0.45);transition:var(--transition);" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='rgba(255,255,255,0.45)'">deenanathyadav106@gmail.com</a>
+        &nbsp;|&nbsp;
+        <a href="tel:+918960684405" style="color:rgba(255,255,255,0.45);transition:var(--transition);" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='rgba(255,255,255,0.45)'">+91 8960684405</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button onclick="showWASelector()" class="whatsapp-btn" title="Chat on WhatsApp" style="border:none;cursor:pointer;">
+  <i class="fa-brands fa-whatsapp"></i>
+</button>
+<!-- WA Selector Popup -->
+<div id="waSelectorPopup" style="display:none;position:fixed;bottom:95px;right:30px;background:white;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.2);padding:20px;z-index:600;min-width:260px;animation:chatSlideUp 0.3s ease;">
+  <div style="font-weight:700;color:#1e293b;margin-bottom:4px;font-size:0.95rem;">WhatsApp pe Contact Karo</div>
+  <div style="color:#64748b;font-size:0.78rem;margin-bottom:14px;">Kise message karna chahte hain?</div>
+  <a href="https://wa.me/919411421971?text=Hi%2C%20I%20need%20help%20with%20INFRANETIX%20SOLUTIONS%20services." target="_blank" onclick="closeWASelector()" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f0fdf4;border-radius:10px;text-decoration:none;margin-bottom:8px;transition:all 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+    <div style="width:40px;height:40px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;"><i class="fa-brands fa-whatsapp"></i></div>
+    <div><div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Vijay Yadav (CEO)</div><div style="color:#64748b;font-size:0.75rem;">Sales, Quotes &amp; New Connections</div></div>
+  </a>
+  <a href="https://wa.me/917992297991?text=Hi%2C%20I%20need%20help%20with%20INFRANETIX%20SOLUTIONS%20services." target="_blank" onclick="closeWASelector()" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f0fdf4;border-radius:10px;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+    <div style="width:40px;height:40px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;"><i class="fa-brands fa-whatsapp"></i></div>
+    <div><div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Mantu Kumar (MD)</div><div style="color:#64748b;font-size:0.75rem;">Support, Operations &amp; Escalations</div></div>
+  </a>
+  <button onclick="closeWASelector()" style="width:100%;margin-top:10px;padding:8px;background:none;border:1px solid #e2e8f0;border-radius:8px;color:#64748b;font-size:0.8rem;cursor:pointer;">✕ Close</button>
+</div>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></button>
+<div id="chatbotWindow" class="chatbot-window">
+  <div class="chatbot-header"><div class="chatbot-avatar">🤖</div><div class="chatbot-header-text"><div class="name">INFRANETIX Assistant</div><div class="status">Online — Ready to Help</div></div><button class="chatbot-close" onclick="toggleChatbot()">✕</button></div>
+  <div class="chatbot-messages" id="chatMessages"></div><div class="chatbot-options" id="chatOptions"></div>
+  <div class="chatbot-footer"><input type="text" id="chatInput" placeholder="Type your message..." onkeypress="handleChatKey(event)" /><button class="chatbot-send" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button></div>
+</div>
+<button class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></button>
+<script src="assets/js/sheets-config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chatbot.js"></script>
+<script>
+/* ============================================
+   SERVICES PAGE — Network/NOC Request Handler
+   Routes to correct sheet based on service
+   ============================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  // Any quote button click on services page tracks service type
+  document.querySelectorAll('a[href="quote.html"]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Find nearest service heading
+      const card = this.closest('.service-card');
+      if (card) {
+        const h3 = card.querySelector('h3');
+        if (h3) sessionStorage.setItem('preselect_service', h3.textContent.trim());
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

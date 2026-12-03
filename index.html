@@ -1,0 +1,651 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="INFRANETIX SOLUTIONS – High-Speed Broadband & Dedicated Leased Line Internet for Homes and Businesses in New Delhi. Fast, Reliable, Secure." />
+  <meta name="keywords" content="broadband, leased line, internet service provider, ISP, New Delhi, enterprise internet, high speed internet" />
+  <title>INFRANETIX SOLUTIONS | High-Speed Internet Service Provider</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/logo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo" style="text-decoration:none;"><img src="assets/images/logo-white.svg" alt="INFRANETIX SOLUTIONS" style="height:46px;width:auto;object-fit:contain;" /></a>
+    <div class="navbar-menu">
+      <a href="index.html" class="active">Home</a>
+      <a href="broadband.html">Broadband</a>
+      <a href="leased-line.html">Leased Line</a>
+      <a href="enterprise.html">Enterprise</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="support.html">Support</a>
+    </div>
+    <div class="navbar-cta">
+      <a href="quote.html" class="btn btn-primary btn-sm">Get a Quote</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="broadband.html">📶 Home Broadband</a>
+  <a href="leased-line.html">🔗 Dedicated Leased Line</a>
+  <a href="enterprise.html">🏢 Enterprise Solutions</a>
+  <a href="services.html">🛠️ Additional Services</a>
+  <a href="about.html">ℹ️ About Us</a>
+  <a href="contact.html">📞 Contact Us</a>
+  <a href="support.html">🛠️ Support</a>
+  <a href="quote.html" class="btn btn-primary">Get a Custom Quote</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <!-- Left -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Trusted ISP in New Delhi
+      </div>
+      <h1>Powering Your World With <span>Faster &amp; Reliable</span> Internet</h1>
+      <p class="hero-subtitle">High-Speed Broadband &amp; Dedicated Leased Line for Homes and Businesses. Experience seamless connectivity with 99.9% uptime guarantee.</p>
+      <div class="hero-btns">
+        <a href="quote.html" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-file-invoice"></i> Request a Custom Quote
+        </a>
+        <a href="support.html" class="btn btn-outline btn-lg">
+          <i class="fa-solid fa-headset"></i> Contact Support
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="number">500<span>+</span></div>
+          <div class="label">Happy Customers</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="number">99.9<span>%</span></div>
+          <div class="label">Uptime SLA</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="number">10<span>Gbps</span></div>
+          <div class="label">Max Bandwidth</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="number">24<span>/7</span></div>
+          <div class="label">Support</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right Visual -->
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="speed-display">
+          <div class="speed-circle">
+            <span class="speed-num" id="speedCounter">0</span>
+            <span class="speed-unit">Mbps</span>
+          </div>
+          <p class="speed-label">Live Speed Simulation</p>
+        </div>
+        <div class="speed-bars">
+          <div class="speed-bar-item">
+            <div class="speed-bar-label"><span>Download Speed</span><span>940 Mbps</span></div>
+            <div class="speed-bar-track"><div class="speed-bar-fill" style="width:94%"></div></div>
+          </div>
+          <div class="speed-bar-item">
+            <div class="speed-bar-label"><span>Upload Speed</span><span>940 Mbps</span></div>
+            <div class="speed-bar-track"><div class="speed-bar-fill" style="width:94%; animation-delay:0.3s"></div></div>
+          </div>
+          <div class="speed-bar-item">
+            <div class="speed-bar-label"><span>Latency</span><span>&lt;5 ms</span></div>
+            <div class="speed-bar-track"><div class="speed-bar-fill" style="width:98%; animation-delay:0.6s; background: linear-gradient(135deg,#10b981,#00d4ff)"></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating badges -->
+      <div class="floating-badge floating-badge-1">
+        <span class="badge-icon">⚡</span>
+        <div>
+          <div style="font-size:0.75rem;color:#64748b;">Avg Speed</div>
+          <div style="font-weight:800;color:#0066ff;">1 Gbps</div>
+        </div>
+      </div>
+      <div class="floating-badge floating-badge-2">
+        <span class="badge-icon">🛡️</span>
+        <div>
+          <div style="font-size:0.75rem;color:#64748b;">Uptime</div>
+          <div style="font-weight:800;color:#10b981;">99.9% SLA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-heading animate-on-scroll">
+      <div class="tag">Our Services</div>
+      <h2>Internet Solutions for <span>Every Need</span></h2>
+      <p>From home broadband to enterprise-grade dedicated lines — we deliver connectivity that keeps you ahead.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card animate-on-scroll">
+        <div class="service-card-icon">🏠</div>
+        <h3>Home Broadband</h3>
+        <p>Ultra-fast fiber broadband for homes. Stream, game, and work from home without interruptions. Flexible plans customized to your usage.</p>
+        <a href="broadband.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.1s">
+        <div class="service-card-icon">🔗</div>
+        <h3>Dedicated Leased Line</h3>
+        <p>Symmetrical dedicated bandwidth exclusively for your business. Guaranteed speeds, SLA-backed uptime, and static IP addresses.</p>
+        <a href="leased-line.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.2s">
+        <div class="service-card-icon">🏢</div>
+        <h3>Enterprise Solutions</h3>
+        <p>Scalable internet infrastructure for large enterprises. Multi-location connectivity, MPLS, SD-WAN, and managed network services.</p>
+        <a href="enterprise.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.3s">
+        <div class="service-card-icon">📡</div>
+        <h3>Static IP Services</h3>
+        <p>Get dedicated static IP addresses for your servers, VPN, remote access, and business applications. IPv4 and IPv6 available.</p>
+        <a href="quote.html" class="learn-more">Get Quote <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.4s">
+        <div class="service-card-icon">🔒</div>
+        <h3>Managed Security</h3>
+        <p>DDoS protection, firewall management, and network security services to keep your infrastructure safe and compliant.</p>
+        <a href="enterprise.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.5s">
+        <div class="service-card-icon">🛠️</div>
+        <h3>24/7 Technical Support</h3>
+        <p>Round-the-clock NOC monitoring and dedicated technical support team. Issues resolved faster with proactive network management.</p>
+        <a href="support.html" class="learn-more">Get Support <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="benefits" id="benefits">
+  <div class="container">
+    <div class="benefits-grid">
+      <!-- Left: Stats -->
+      <div class="benefits-visual animate-on-scroll">
+        <div class="benefits-stat-card featured">
+          <div class="stat-num">10+ Years</div>
+          <div class="stat-label">Serving Delhi NCR with Reliable Internet</div>
+        </div>
+        <div class="benefits-stat-card">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Active Customers</div>
+        </div>
+        <div class="benefits-stat-card">
+          <div class="stat-num">99.9%</div>
+          <div class="stat-label">Network Uptime</div>
+        </div>
+        <div class="benefits-stat-card">
+          <div class="stat-num">&lt;5ms</div>
+          <div class="stat-label">Average Latency</div>
+        </div>
+        <div class="benefits-stat-card">
+          <div class="stat-num">10Gbps</div>
+          <div class="stat-label">Max Bandwidth</div>
+        </div>
+      </div>
+      <!-- Right: Benefits -->
+      <div>
+        <div class="section-heading white text-left animate-on-scroll" style="text-align:left;margin-bottom:36px;">
+          <div class="tag">Why Choose Us</div>
+          <h2>Why Businesses Trust <span style="color:var(--cyan)">INFRANETIX</span></h2>
+          <p>We deliver more than just internet — we deliver peace of mind.</p>
+        </div>
+        <div class="benefits-list animate-on-scroll">
+          <div class="benefit-item">
+            <div class="benefit-icon">⚡</div>
+            <div class="benefit-text">
+              <h4>Guaranteed Dedicated Speed</h4>
+              <p>Your bandwidth is never shared. You get exactly what you pay for, every single time.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🛡️</div>
+            <div class="benefit-text">
+              <h4>SLA-Backed Uptime</h4>
+              <p>We back our service with written SLA agreements guaranteeing 99.9% uptime with financial penalties.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">📞</div>
+            <div class="benefit-text">
+              <h4>24/7 NOC Monitoring</h4>
+              <p>Our Network Operations Center monitors your connection 24x7. Issues are detected and fixed before you notice.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">💰</div>
+            <div class="benefit-text">
+              <h4>Custom Pricing</h4>
+              <p>No one-size-fits-all packages. Every quote is personalized to your exact bandwidth and business requirements.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🚀</div>
+            <div class="benefit-text">
+              <h4>Rapid Installation</h4>
+              <p>Fast survey, quick approval, and professional installation. Get connected within days, not weeks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="process section-pad" id="process">
+  <div class="container">
+    <div class="section-heading animate-on-scroll">
+      <div class="tag">How It Works</div>
+      <h2>Get Connected in <span>4 Simple Steps</span></h2>
+      <p>From enquiry to installation — we make the process smooth and hassle-free.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step animate-on-scroll">
+        <div class="step-num">1</div>
+        <h4>Submit Your Request</h4>
+        <p>Fill our quick quote form with your location, bandwidth needs, and service type.</p>
+      </div>
+      <div class="process-step animate-on-scroll" style="animation-delay:0.15s">
+        <div class="step-num">2</div>
+        <h4>Site Survey</h4>
+        <p>Our technical team visits your location for a free feasibility and infrastructure survey.</p>
+      </div>
+      <div class="process-step animate-on-scroll" style="animation-delay:0.3s">
+        <div class="step-num">3</div>
+        <h4>Custom Quotation</h4>
+        <p>Receive a personalized price quote tailored specifically to your requirements and location.</p>
+      </div>
+      <div class="process-step animate-on-scroll" style="animation-delay:0.45s">
+        <div class="step-num">4</div>
+        <h4>Go Live!</h4>
+        <p>Professional installation, configuration, and you're connected. Enjoy blazing-fast internet!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADDITIONAL SERVICES ===== -->
+<section class="section-pad" id="additional-services">
+  <div class="container">
+    <div class="section-heading animate-on-scroll">
+      <div class="tag">Beyond Internet</div>
+      <h2>Additional <span>IT Services</span></h2>
+      <p>Complete technology infrastructure solutions — from CCTV surveillance to server installation and 24/7 NOC support.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card animate-on-scroll">
+        <div class="service-card-icon">📹</div>
+        <h3>CCTV Surveillance</h3>
+        <p>Professional CCTV installation and monitoring solutions for offices, warehouses, and commercial premises. HD cameras, DVR/NVR setup, remote viewing.</p>
+        <a href="cctv.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.1s">
+        <div class="service-card-icon">🖥️</div>
+        <h3>NOC Support</h3>
+        <p>24/7 Network Operations Center support. Real-time monitoring, incident management, escalation handling, and proactive issue resolution for your network.</p>
+        <a href="services.html#noc" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.2s">
+        <div class="service-card-icon">🗄️</div>
+        <h3>Server Installation</h3>
+        <p>End-to-end server procurement, rack installation, OS configuration, and commissioning. Physical and virtual server environments for businesses of all sizes.</p>
+        <a href="services.html#server" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.3s">
+        <div class="service-card-icon">📊</div>
+        <h3>Network Monitoring</h3>
+        <p>Continuous monitoring of your network devices, links, and services. Real-time alerts, uptime reports, and performance dashboards — 24x7.</p>
+        <a href="services.html#monitoring" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.4s">
+        <div class="service-card-icon">🔌</div>
+        <h3>Structured Cabling</h3>
+        <p>Cat6/Cat6A/Fiber structured cabling for offices and data centers. Clean, certified, and future-proof network infrastructure installation.</p>
+        <a href="services.html#cabling" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card animate-on-scroll" style="animation-delay:0.5s">
+        <div class="service-card-icon">☁️</div>
+        <h3>Cloud & IT Consulting</h3>
+        <p>Cloud migration planning, IT infrastructure consulting, and technology roadmap design to help your business scale efficiently and securely.</p>
+        <a href="services.html#consulting" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;" class="animate-on-scroll">
+      <a href="services.html" class="btn btn-outline-blue btn-lg"><i class="fa-solid fa-grid-2"></i> View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAJOR CLIENTS ===== -->
+<section class="section-pad bg-gray" id="clients">
+  <div class="container">
+    <div class="section-heading animate-on-scroll">
+      <div class="tag">Trusted By</div>
+      <h2>Our Major <span>Clients</span></h2>
+      <p>Industry leaders across e-commerce, healthcare, and technology trust INFRANETIX for their critical connectivity needs.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px;">
+      <!-- Zepto -->
+      <div class="client-card animate-on-scroll" style="background:white;border-radius:var(--border-radius-lg);padding:32px 28px;border:1px solid var(--gray-mid);text-align:center;transition:var(--transition);" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='var(--electric-blue)'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='var(--gray-mid)'">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#8b2fc9,#5b0ea6);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;font-weight:900;color:white;font-family:'Poppins',sans-serif;">Z</div>
+        <h4 style="color:var(--dark-text);margin-bottom:6px;">Zepto</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;margin-bottom:12px;">Quick Commerce Giant</p>
+        <span style="background:rgba(0,102,255,0.08);color:var(--electric-blue);padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:600;">Dedicated Leased Line</span>
+      </div>
+      <!-- Blinkit -->
+      <div class="client-card animate-on-scroll" style="background:white;border-radius:var(--border-radius-lg);padding:32px 28px;border:1px solid var(--gray-mid);text-align:center;transition:var(--transition);animation-delay:0.1s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='#f4c430'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='var(--gray-mid)'">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#f4c430,#e6a800);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;font-weight:900;color:white;font-family:'Poppins',sans-serif;">B</div>
+        <h4 style="color:var(--dark-text);margin-bottom:6px;">Blinkit</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;margin-bottom:12px;">Instant Delivery Platform</p>
+        <span style="background:rgba(0,102,255,0.08);color:var(--electric-blue);padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:600;">Enterprise Internet + NOC</span>
+      </div>
+      <!-- Amazon -->
+      <div class="client-card animate-on-scroll" style="background:white;border-radius:var(--border-radius-lg);padding:32px 28px;border:1px solid var(--gray-mid);text-align:center;transition:var(--transition);animation-delay:0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='#ff9900'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='var(--gray-mid)'">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#ff9900,#e68a00);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;font-weight:900;color:white;font-family:'Poppins',sans-serif;">a</div>
+        <h4 style="color:var(--dark-text);margin-bottom:6px;">Amazon</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;margin-bottom:12px;">Global E-Commerce Leader</p>
+        <span style="background:rgba(0,102,255,0.08);color:var(--electric-blue);padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:600;">Dedicated Leased Line</span>
+      </div>
+      <!-- Flipkart -->
+      <div class="client-card animate-on-scroll" style="background:white;border-radius:var(--border-radius-lg);padding:32px 28px;border:1px solid var(--gray-mid);text-align:center;transition:var(--transition);animation-delay:0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='#2874f0'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='var(--gray-mid)'">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#2874f0,#1a5bbf);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;font-weight:900;color:white;font-family:'Poppins',sans-serif;">F</div>
+        <h4 style="color:var(--dark-text);margin-bottom:6px;">Flipkart</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;margin-bottom:12px;">India's Leading Marketplace</p>
+        <span style="background:rgba(0,102,255,0.08);color:var(--electric-blue);padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:600;">Enterprise Internet + CCTV</span>
+      </div>
+      <!-- Well-versed Health -->
+      <div class="client-card animate-on-scroll" style="background:white;border-radius:var(--border-radius-lg);padding:32px 28px;border:1px solid var(--gray-mid);text-align:center;transition:var(--transition);animation-delay:0.4s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='#10b981'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='var(--gray-mid)'">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#10b981,#059669);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;font-weight:900;color:white;font-family:'Poppins',sans-serif;">W</div>
+        <h4 style="color:var(--dark-text);margin-bottom:6px;">Well-versed Health Pvt Ltd</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;margin-bottom:12px;">Healthcare Technology</p>
+        <span style="background:rgba(0,102,255,0.08);color:var(--electric-blue);padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:600;">Leased Line + Server Installation</span>
+      </div>
+      <!-- Z-tech -->
+      <div class="client-card animate-on-scroll" style="background:white;border-radius:var(--border-radius-lg);padding:32px 28px;border:1px solid var(--gray-mid);text-align:center;transition:var(--transition);animation-delay:0.5s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='var(--electric-blue)'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='var(--gray-mid)'">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#0066ff,#00d4ff);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;font-weight:900;color:white;font-family:'Poppins',sans-serif;">Z</div>
+        <h4 style="color:var(--dark-text);margin-bottom:6px;">Z-tech Pvt Ltd</h4>
+        <p style="color:var(--gray-text);font-size:0.82rem;margin-bottom:12px;">Technology Solutions Company</p>
+        <span style="background:rgba(0,102,255,0.08);color:var(--electric-blue);padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:600;">NOC Support + Monitoring</span>
+      </div>
+    </div>
+    <!-- Trust strip -->
+    <div style="background:var(--navy);border-radius:var(--border-radius-lg);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;" class="animate-on-scroll">
+      <div style="color:white;">
+        <div style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">Trusted by Industry Leaders</div>
+        <div style="color:rgba(255,255,255,0.6);font-size:0.88rem;">From quick commerce to healthcare — enterprises rely on INFRANETIX for mission-critical connectivity.</div>
+      </div>
+      <a href="quote.html" class="btn btn-primary"><i class="fa-solid fa-handshake"></i> Become Our Client</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-heading animate-on-scroll">
+      <div class="tag">Customer Reviews</div>
+      <h2>What Our <span>Customers Say</span></h2>
+      <p>Real feedback from real customers across Delhi NCR.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card animate-on-scroll">
+        <div class="stars">★★★★★</div>
+        <p>"We switched to INFRANETIX for our office in Bijwasan and it has been an absolute game-changer. Zero downtime in 8 months. The support team is incredibly responsive."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RK</div>
+          <div class="author-info">
+            <div class="name">Rajesh Kumar</div>
+            <div class="role">Business Owner, Bijwasan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-on-scroll" style="animation-delay:0.1s">
+        <div class="stars">★★★★★</div>
+        <p>"The dedicated leased line with 100Mbps symmetric speed has transformed how we work. Video conferencing, cloud backups — everything runs perfectly. Highly recommended!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AP</div>
+          <div class="author-info">
+            <div class="name">Amit Pathak</div>
+            <div class="role">IT Manager, Enterprise Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-on-scroll" style="animation-delay:0.2s">
+        <div class="stars">★★★★★</div>
+        <p>"As a home user I was worried about pricing but they gave me a custom quote that perfectly fit my budget. Streaming 4K without buffering now. Very happy customer!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PS</div>
+          <div class="author-info">
+            <div class="name">Priya Sharma</div>
+            <div class="role">Home Broadband User</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner animate-on-scroll">
+      <h2>Ready for Faster, More Reliable Internet?</h2>
+      <p>Get a personalized quote tailored to your needs. No hidden charges. No fixed packages. Just the right speed at the right price.</p>
+      <div class="cta-btns">
+        <a href="quote.html" class="btn btn-white btn-lg">
+          <i class="fa-solid fa-file-invoice"></i> Request a Custom Quote
+        </a>
+        <a href="tel:+919411421971" class="btn btn-outline btn-lg">
+          <i class="fa-solid fa-phone"></i> Vijay Yadav: +91 94114 21971
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT BAR ===== -->
+<div class="contact-bar">
+  <div class="container">
+    <div class="contact-bar-inner">
+      <div class="contact-info-items">
+        <div class="contact-info-item">
+          <div class="icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Call Us</div>
+            <a href="tel:+919411421971" style="color:rgba(255,255,255,0.85);display:block;transition:var(--transition);" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='rgba(255,255,255,0.85)'"><strong>Vijay Yadav</strong> — +91 94114 21971</a>
+            <a href="tel:+917992297991" style="color:rgba(255,255,255,0.85);display:block;transition:var(--transition);" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='rgba(255,255,255,0.85)'"><strong>Mantu Kumar</strong> — +91 79922 97991</a>
+          </div>
+        </div>
+        <a href="mailto:info@infranetixsolution.in" class="contact-info-item">
+          <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Email</div>
+            <div>info@infranetixsolution.in</div>
+          </div>
+        </a>
+        <div class="contact-info-item">
+          <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Address</div>
+            <div>H.No. 694, Bijwasan, New Delhi-61</div>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/917992297991?text=Hi%2C%20I%20am%20interested%20in%20your%20internet%20services." target="_blank" class="btn btn-primary">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="index.html" class="navbar-logo" style="margin-bottom:16px;display:inline-flex;">
+          <div class="logo-icon">IX</div>
+          <div class="logo-text">
+            <span class="name">INFRANETIX</span>
+            <span class="tagline">Solutions</span>
+          </div>
+        </a>
+        <p>Providing high-speed broadband and dedicated leased line internet services across Delhi NCR. Trusted by homes and businesses for reliable, secure connectivity.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/917992297991" target="_blank" class="social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="mailto:info@infranetixsolution.in" class="social-btn" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="tel:7992297991" class="social-btn" title="Call"><i class="fa-solid fa-phone"></i></a>
+          <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="gstin-badge">GSTIN: 07APFPY5655K1Z5</div>
+      </div>
+      <!-- Services -->
+      <div class="footer-col">
+        <h5>Services</h5>
+        <div class="footer-links">
+          <a href="broadband.html">Home Broadband</a>
+          <a href="leased-line.html">Dedicated Leased Line</a>
+          <a href="enterprise.html">Enterprise Solutions</a>
+          <a href="enterprise.html">Managed Networking</a>
+          <a href="enterprise.html">Static IP Services</a>
+          <a href="quote.html">Custom Quote</a>
+        </div>
+      </div>
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="support.html">Customer Support</a>
+          <a href="quote.html">Request a Quote</a>
+          <a href="admin/index.html">Admin Login</a>
+        </div>
+      </div>
+      <!-- Contact -->
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <div class="footer-contact-items">
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot fi"></i>
+            <span>H.No. 694, Ground Floor, Bijwasan, New Delhi – 110061</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone fi"></i>
+            <div>
+              <a href="tel:7992297991">7992297991</a><br/>
+              <a href="tel:9311717991">9311717991</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope fi"></i>
+            <a href="mailto:info@infranetixsolution.in">info@infranetixsolution.in</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-clock fi"></i>
+            <span>Mon–Sat: 9:00 AM – 7:00 PM<br/>Support: 24/7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2024 INFRANETIX SOLUTIONS. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,0.3);text-align:center;width:100%;">
+        Designed &amp; Developed by
+        <a href="tel:+918960684405" style="color:rgba(255,255,255,0.5);font-weight:600;">Deenanath Yadav</a>
+        &nbsp;|&nbsp;
+        <a href="mailto:deenanathyadav106@gmail.com" style="color:rgba(255,255,255,0.4);">deenanathyadav106@gmail.com</a>
+        &nbsp;|&nbsp;
+        <a href="tel:+918960684405" style="color:rgba(255,255,255,0.4);">+91 8960684405</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP BUTTON ===== -->
+<button onclick="showWASelector()" class="whatsapp-btn" title="Chat on WhatsApp" style="border:none;cursor:pointer;">
+  <i class="fa-brands fa-whatsapp"></i>
+</button>
+<!-- WA Selector Popup -->
+<div id="waSelectorPopup" style="display:none;position:fixed;bottom:95px;right:30px;background:white;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.2);padding:20px;z-index:600;min-width:260px;animation:chatSlideUp 0.3s ease;">
+  <div style="font-weight:700;color:#1e293b;margin-bottom:4px;font-size:0.95rem;">WhatsApp pe Contact Karo</div>
+  <div style="color:#64748b;font-size:0.78rem;margin-bottom:14px;">Kise message karna chahte hain?</div>
+  <a href="https://wa.me/919411421971?text=Hi%2C%20I%20need%20help%20with%20INFRANETIX%20SOLUTIONS%20services." target="_blank" onclick="closeWASelector()" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f0fdf4;border-radius:10px;text-decoration:none;margin-bottom:8px;transition:all 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+    <div style="width:40px;height:40px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;"><i class="fa-brands fa-whatsapp"></i></div>
+    <div><div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Vijay Yadav (CEO)</div><div style="color:#64748b;font-size:0.75rem;">Sales, Quotes &amp; New Connections</div></div>
+  </a>
+  <a href="https://wa.me/917992297991?text=Hi%2C%20I%20need%20help%20with%20INFRANETIX%20SOLUTIONS%20services." target="_blank" onclick="closeWASelector()" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#f0fdf4;border-radius:10px;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+    <div style="width:40px;height:40px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;"><i class="fa-brands fa-whatsapp"></i></div>
+    <div><div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Mantu Kumar (MD)</div><div style="color:#64748b;font-size:0.75rem;">Support, Operations &amp; Escalations</div></div>
+  </a>
+  <button onclick="closeWASelector()" style="width:100%;margin-top:10px;padding:8px;background:none;border:1px solid #e2e8f0;border-radius:8px;color:#64748b;font-size:0.8rem;cursor:pointer;">✕ Close</button>
+</div>
+
+<!-- ===== SCROLL TO TOP ===== -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<!-- ===== CHATBOT ===== -->
+<div id="chatbotWindow" class="chatbot-window">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar">🤖</div>
+    <div class="chatbot-header-text">
+      <div class="name">INFRANETIX Assistant</div>
+      <div class="status">Online — Ready to Help</div>
+    </div>
+    <button class="chatbot-close" onclick="toggleChatbot()">✕</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages"></div>
+  <div class="chatbot-options" id="chatOptions"></div>
+  <div class="chatbot-footer">
+    <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="handleChatKey(event)" />
+    <button class="chatbot-send" onclick="sendChatMessage()">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
+<button class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()" title="Chat with us">
+  <i class="fa-solid fa-comments"></i>
+</button>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

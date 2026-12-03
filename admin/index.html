@@ -1,0 +1,542 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login | INFRANETIX SOLUTIONS</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/logo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .admin-body { background: var(--gradient-hero); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-box {
+      background: white; border-radius: 20px; padding: 44px 40px;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      animation: fadeInUp 0.4s ease;
+    }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .login-logo { text-align:center; margin-bottom:28px; }
+    .login-logo img { height:52px; }
+    .login-title { text-align:center; margin-bottom:6px; font-size:1.4rem; color:var(--dark-text); }
+    .login-sub { text-align:center; color:var(--gray-text); font-size:0.85rem; margin-bottom:28px; }
+    .form-group { margin-bottom:18px; }
+    .form-label { display:block; margin-bottom:7px; font-size:0.82rem; font-weight:600; color:var(--dark-text); }
+    .input-wrap { position:relative; }
+    .input-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--gray-text); font-size:0.9rem; pointer-events:none; }
+    .form-input {
+      width:100%; padding:13px 14px 13px 40px;
+      border:2px solid var(--gray-mid); border-radius:11px;
+      font-size:0.92rem; color:var(--dark-text);
+      transition:border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus { border-color:var(--electric-blue); box-shadow:0 0 0 3px rgba(0,102,255,0.1); outline:none; }
+    .form-input.has-right { padding-right:44px; }
+    .eye-btn { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--gray-text); cursor:pointer; font-size:0.9rem; padding:4px; }
+    .eye-btn:hover { color:var(--dark-text); }
+    .alert {
+      display:none; padding:12px 16px; border-radius:10px;
+      font-size:0.85rem; margin-bottom:16px;
+      align-items:center; gap:10px;
+    }
+    .alert.error   { background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); color:#dc2626; }
+    .alert.success { background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); color:#059669; }
+    .alert.info    { background:rgba(0,102,255,0.08); border:1px solid rgba(0,102,255,0.2); color:#0066ff; }
+    .alert.show    { display:flex; }
+    .btn-full { width:100%; padding:14px; border-radius:11px; font-size:0.95rem; font-weight:700; border:none; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .btn-primary-full { background:var(--gradient-blue); color:white; box-shadow:0 4px 16px rgba(0,102,255,0.3); }
+    .btn-primary-full:hover { transform:translateY(-1px); box-shadow:0 6px 24px rgba(0,102,255,0.4); }
+    .btn-primary-full:disabled { opacity:0.65; cursor:not-allowed; transform:none; }
+    .forgot-link { text-align:right; margin-top:-10px; margin-bottom:16px; }
+    .forgot-link a { font-size:0.8rem; color:var(--electric-blue); text-decoration:none; font-weight:600; }
+    .forgot-link a:hover { text-decoration:underline; }
+    .divider { text-align:center; color:var(--gray-text); font-size:0.78rem; margin:20px 0; border-top:1px solid var(--gray-mid); padding-top:16px; }
+    .back-link { text-align:center; margin-top:16px; }
+    .back-link a { font-size:0.82rem; color:var(--gray-text); text-decoration:none; }
+    .back-link a:hover { color:var(--electric-blue); }
+
+    /* Tabs */
+    .tab-switcher { display:flex; gap:0; margin-bottom:28px; border:2px solid var(--gray-mid); border-radius:11px; overflow:hidden; }
+    .tab-btn { flex:1; padding:11px; background:white; border:none; font-size:0.85rem; font-weight:600; color:var(--gray-text); cursor:pointer; transition:all 0.2s; }
+    .tab-btn.active { background:var(--electric-blue); color:white; }
+
+    /* Reset steps */
+    .reset-step { display:none; }
+    .reset-step.active { display:block; }
+    .security-q { background:var(--gray-light); border-radius:10px; padding:14px 16px; font-size:0.88rem; color:var(--dark-text); font-weight:600; margin-bottom:14px; border-left:3px solid var(--electric-blue); }
+    .strength-bar { height:5px; border-radius:3px; background:var(--gray-mid); margin-top:8px; overflow:hidden; }
+    .strength-fill { height:100%; border-radius:3px; transition:width 0.3s, background 0.3s; width:0; }
+    .strength-label { font-size:0.72rem; margin-top:4px; }
+    .pin-inputs { display:flex; gap:10px; justify-content:center; margin:20px 0; }
+    .pin-input {
+      width:50px; height:56px; text-align:center; font-size:1.4rem; font-weight:700;
+      border:2px solid var(--gray-mid); border-radius:10px; color:var(--dark-text);
+      transition:border-color 0.2s;
+    }
+    .pin-input:focus { border-color:var(--electric-blue); outline:none; }
+  </style>
+</head>
+<body class="admin-body">
+
+<div class="login-box">
+  <div class="login-logo">
+    <img src="../assets/images/logo.svg" alt="INFRANETIX SOLUTIONS" />
+  </div>
+
+  <!-- Tabs -->
+  <div class="tab-switcher">
+    <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">🔐 Login</button>
+    <button class="tab-btn" id="tabReset" onclick="switchTab('reset')">🔑 Reset Password</button>
+  </div>
+
+  <!-- ===== LOGIN TAB ===== -->
+  <div id="loginTab">
+    <h2 class="login-title">Welcome Back</h2>
+    <p class="login-sub">Sign in to access the admin dashboard</p>
+
+    <div class="alert error" id="loginErr">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <span id="loginErrMsg">Invalid username or password.</span>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user input-icon"></i>
+          <input type="text" id="adminUser" class="form-input" placeholder="Enter username" autocomplete="username" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="adminPass" class="form-input has-right" placeholder="Enter password" autocomplete="current-password" />
+          <button type="button" class="eye-btn" onclick="toggleVis('adminPass',this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="forgot-link"><a href="#" onclick="switchTab('reset');return false;">Forgot Password?</a></div>
+      <button type="submit" class="btn-full btn-primary-full" id="loginBtn">
+        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+      </button>
+    </form>
+
+    <div class="divider">
+      Default: <strong>admin</strong> / <strong>infranetix@2024</strong><br>
+      <span style="color:#ef4444;font-size:0.72rem;">Change after first login</span>
+    </div>
+  </div>
+
+  <!-- ===== RESET PASSWORD TAB ===== -->
+  <div id="resetTab" style="display:none;">
+
+    <!-- Step 1: Enter username -->
+    <div class="reset-step active" id="step1">
+      <h2 class="login-title">Reset Password</h2>
+      <p class="login-sub">Enter your admin username to continue</p>
+
+      <div class="alert error" id="step1Err"><i class="fa-solid fa-circle-exclamation"></i><span id="step1ErrMsg"></span></div>
+
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user input-icon"></i>
+          <input type="text" id="resetUser" class="form-input" placeholder="Enter your username" />
+        </div>
+      </div>
+      <button onclick="verifyUsername()" class="btn-full btn-primary-full">
+        <i class="fa-solid fa-arrow-right"></i> Continue
+      </button>
+    </div>
+
+    <!-- Step 2: Security question answer -->
+    <div class="reset-step" id="step2">
+      <h2 class="login-title">Security Verification</h2>
+      <p class="login-sub">Answer the security question to verify your identity</p>
+
+      <div class="alert error" id="step2Err"><i class="fa-solid fa-circle-exclamation"></i><span id="step2ErrMsg"></span></div>
+
+      <div class="security-q" id="secQuestionDisplay"></div>
+
+      <div class="form-group">
+        <label class="form-label">Your Answer</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-shield-halved input-icon"></i>
+          <input type="text" id="secAnswer" class="form-input" placeholder="Enter your answer" />
+        </div>
+      </div>
+      <button onclick="verifySecAnswer()" class="btn-full btn-primary-full">
+        <i class="fa-solid fa-check"></i> Verify Answer
+      </button>
+      <div style="text-align:center;margin-top:12px;">
+        <a href="#" onclick="goToStep(1);return false;" style="font-size:0.8rem;color:var(--gray-text);">← Back</a>
+      </div>
+    </div>
+
+    <!-- Step 3: Enter reset PIN (sent to WhatsApp) -->
+    <div class="reset-step" id="step3">
+      <h2 class="login-title">Enter Reset PIN</h2>
+      <p class="login-sub" id="pinSubtitle">A 6-digit PIN has been generated. Check below.</p>
+
+      <div class="alert info show" id="pinDisplay" style="flex-direction:column;gap:6px;">
+        <div style="font-weight:700;font-size:0.88rem;"><i class="fa-solid fa-key"></i> Your Reset PIN:</div>
+        <div id="pinCode" style="font-size:2rem;font-weight:900;letter-spacing:8px;color:var(--electric-blue);font-family:'Poppins',sans-serif;"></div>
+        <div style="font-size:0.75rem;color:#64748b;">Valid for 10 minutes only. Share this only with yourself.</div>
+      </div>
+
+      <div class="alert error" id="step3Err"><i class="fa-solid fa-circle-exclamation"></i><span id="step3ErrMsg"></span></div>
+
+      <div class="pin-inputs">
+        <input type="text" class="pin-input" maxlength="1" oninput="pinNav(this,0)" id="p0" inputmode="numeric" />
+        <input type="text" class="pin-input" maxlength="1" oninput="pinNav(this,1)" id="p1" inputmode="numeric" />
+        <input type="text" class="pin-input" maxlength="1" oninput="pinNav(this,2)" id="p2" inputmode="numeric" />
+        <input type="text" class="pin-input" maxlength="1" oninput="pinNav(this,3)" id="p3" inputmode="numeric" />
+        <input type="text" class="pin-input" maxlength="1" oninput="pinNav(this,4)" id="p4" inputmode="numeric" />
+        <input type="text" class="pin-input" maxlength="1" oninput="pinNav(this,5)" id="p5" inputmode="numeric" />
+      </div>
+      <button onclick="verifyPIN()" class="btn-full btn-primary-full">
+        <i class="fa-solid fa-unlock"></i> Verify PIN
+      </button>
+      <div style="text-align:center;margin-top:12px;">
+        <a href="#" onclick="goToStep(2);return false;" style="font-size:0.8rem;color:var(--gray-text);">← Back</a>
+      </div>
+    </div>
+
+    <!-- Step 4: Set new password -->
+    <div class="reset-step" id="step4">
+      <h2 class="login-title">Set New Password</h2>
+      <p class="login-sub">Choose a strong new password</p>
+
+      <div class="alert error" id="step4Err"><i class="fa-solid fa-circle-exclamation"></i><span id="step4ErrMsg"></span></div>
+
+      <div class="form-group">
+        <label class="form-label">New Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="newPass1" class="form-input has-right" placeholder="Min 8 characters" oninput="checkStrength(this.value)" />
+          <button type="button" class="eye-btn" onclick="toggleVis('newPass1',this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="strength-label" id="strengthLabel" style="color:#94a3b8;"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm New Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="newPass2" class="form-input has-right" placeholder="Repeat new password" />
+          <button type="button" class="eye-btn" onclick="toggleVis('newPass2',this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <button onclick="setNewPassword()" class="btn-full btn-primary-full">
+        <i class="fa-solid fa-floppy-disk"></i> Save New Password
+      </button>
+    </div>
+
+    <!-- Step 5: Success -->
+    <div class="reset-step" id="step5">
+      <div style="text-align:center;padding:20px 0;">
+        <div style="font-size:4rem;margin-bottom:16px;">🎉</div>
+        <h2 class="login-title">Password Reset!</h2>
+        <p style="color:var(--gray-text);font-size:0.88rem;margin-bottom:28px;">Your password has been successfully updated. You can now log in with your new password.</p>
+        <button onclick="switchTab('login')" class="btn-full btn-primary-full">
+          <i class="fa-solid fa-right-to-bracket"></i> Go to Login
+        </button>
+      </div>
+    </div>
+
+    <!-- Setup Security Question (first time) -->
+    <div class="reset-step" id="stepSetupSec">
+      <h2 class="login-title">Setup Security Question</h2>
+      <p class="login-sub" style="color:#d97706;"><i class="fa-solid fa-triangle-exclamation"></i> No security question set. Set one now to enable password reset.</p>
+
+      <div class="form-group">
+        <label class="form-label">Select Security Question</label>
+        <select id="secQuestion" class="form-input" style="padding-left:14px;">
+          <option value="">Choose a question...</option>
+          <option>What is the name of your first pet?</option>
+          <option>What is your mother's maiden name?</option>
+          <option>What was the name of your first school?</option>
+          <option>What is your favourite childhood movie?</option>
+          <option>What city were you born in?</option>
+          <option>What is Vijay Sir's mobile number?</option>
+          <option>What is INFRANETIX's GSTIN number?</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Answer</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-key input-icon"></i>
+          <input type="text" id="secAnswerSetup" class="form-input" placeholder="Enter your answer" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm with Current Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="confirmPassSetup" class="form-input" placeholder="Current admin password" />
+        </div>
+      </div>
+      <div class="alert error" id="setupSecErr"><i class="fa-solid fa-circle-exclamation"></i><span id="setupSecErrMsg"></span></div>
+      <div class="alert success" id="setupSecOk" style="display:none;"><i class="fa-solid fa-circle-check"></i> Security question saved! You can now reset your password anytime.</div>
+      <button onclick="saveSecurityQuestion()" class="btn-full btn-primary-full">
+        <i class="fa-solid fa-shield-halved"></i> Save Security Question
+      </button>
+      <div style="text-align:center;margin-top:12px;">
+        <a href="#" onclick="switchTab('login');return false;" style="font-size:0.8rem;color:var(--gray-text);">← Back to Login</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="back-link">
+    <a href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to Website</a>
+  </div>
+</div>
+
+<script>
+/* ============================================
+   INFRANETIX ADMIN — Login + Password Reset
+   ============================================ */
+
+// ---- Credentials (stored in localStorage for persistence) ----
+function getAdminCreds() {
+  return {
+    username: localStorage.getItem('ix_admin_user') || 'admin',
+    password: localStorage.getItem('ix_admin_pass') || 'infranetix@2024',
+    secQuestion: localStorage.getItem('ix_sec_question') || '',
+    secAnswer:   localStorage.getItem('ix_sec_answer') || ''
+  };
+}
+
+let resetPIN     = '';
+let resetPINTime = 0;
+let resetVerifiedUser = '';
+
+// ---- Auto redirect if already logged in ----
+if (sessionStorage.getItem('infranetix_admin_auth') === 'true') {
+  window.location.href = 'dashboard.html';
+}
+
+// ---- Tab Switcher ----
+function switchTab(tab) {
+  document.getElementById('loginTab').style.display   = tab === 'login' ? 'block' : 'none';
+  document.getElementById('resetTab').style.display   = tab === 'reset' ? 'block' : 'none';
+  document.getElementById('tabLogin').className       = 'tab-btn' + (tab === 'login' ? ' active' : '');
+  document.getElementById('tabReset').className       = 'tab-btn' + (tab === 'reset' ? ' active' : '');
+
+  if (tab === 'reset') {
+    const creds = getAdminCreds();
+    if (!creds.secQuestion || !creds.secAnswer) {
+      // No security question set — show setup first
+      showResetStep('stepSetupSec');
+    } else {
+      goToStep(1);
+    }
+  }
+}
+
+function goToStep(n) {
+  document.querySelectorAll('.reset-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+}
+
+function showResetStep(id) {
+  document.querySelectorAll('.reset-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ---- Password visibility toggle ----
+function toggleVis(id, btn) {
+  const inp = document.getElementById(id);
+  const ico = btn.querySelector('i');
+  if (inp.type === 'password') { inp.type = 'text'; ico.className = 'fa-solid fa-eye-slash'; }
+  else { inp.type = 'password'; ico.className = 'fa-solid fa-eye'; }
+}
+
+// ---- LOGIN ----
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const u   = document.getElementById('adminUser').value.trim();
+  const p   = document.getElementById('adminPass').value;
+  const err = document.getElementById('loginErr');
+  const msg = document.getElementById('loginErrMsg');
+
+  if (!u || !p) {
+    err.classList.add('show');
+    msg.textContent = 'Please enter both username and password.';
+    return;
+  }
+
+  const creds = getAdminCreds();
+  if (u === creds.username && p === creds.password) {
+    const btn = document.getElementById('loginBtn');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+    btn.disabled  = true;
+    sessionStorage.setItem('infranetix_admin_auth', 'true');
+    sessionStorage.setItem('infranetix_admin_user', u);
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 600);
+  } else {
+    err.classList.add('show');
+    msg.textContent = 'Invalid username or password. Please try again.';
+    document.getElementById('adminPass').value = '';
+    document.getElementById('adminPass').focus();
+  }
+});
+
+// ---- RESET STEP 1: Verify Username ----
+function verifyUsername() {
+  const u = document.getElementById('resetUser').value.trim();
+  if (!u) { showErr('step1Err', 'step1ErrMsg', 'Please enter your username.'); return; }
+
+  const creds = getAdminCreds();
+  if (u !== creds.username) {
+    showErr('step1Err', 'step1ErrMsg', 'Username not found. Please check and try again.');
+    return;
+  }
+
+  resetVerifiedUser = u;
+  hideErr('step1Err');
+  document.getElementById('secQuestionDisplay').textContent = creds.secQuestion;
+  goToStep(2);
+}
+
+// ---- RESET STEP 2: Verify Security Answer ----
+function verifySecAnswer() {
+  const ans = document.getElementById('secAnswer').value.trim().toLowerCase();
+  if (!ans) { showErr('step2Err','step2ErrMsg','Please enter your answer.'); return; }
+
+  const creds = getAdminCreds();
+  if (ans !== creds.secAnswer.toLowerCase()) {
+    showErr('step2Err','step2ErrMsg','Incorrect answer. Please try again.');
+    return;
+  }
+
+  hideErr('step2Err');
+  // Generate 6-digit PIN
+  resetPIN     = Math.floor(100000 + Math.random() * 900000).toString();
+  resetPINTime = Date.now();
+
+  document.getElementById('pinCode').textContent = resetPIN;
+  document.getElementById('pinSubtitle').textContent = 'Your reset PIN is shown below. Enter it in the boxes.';
+  goToStep(3);
+}
+
+// ---- PIN Input Navigation ----
+function pinNav(input, idx) {
+  input.value = input.value.replace(/\D/g,'');
+  if (input.value && idx < 5) document.getElementById('p'+(idx+1)).focus();
+}
+
+// ---- RESET STEP 3: Verify PIN ----
+function verifyPIN() {
+  const entered = [0,1,2,3,4,5].map(i => document.getElementById('p'+i).value).join('');
+  if (entered.length < 6) { showErr('step3Err','step3ErrMsg','Please enter all 6 digits.'); return; }
+
+  // Check expiry (10 minutes)
+  if (Date.now() - resetPINTime > 600000) {
+    showErr('step3Err','step3ErrMsg','PIN expired. Please start over.');
+    setTimeout(() => goToStep(1), 2000);
+    return;
+  }
+
+  if (entered !== resetPIN) {
+    showErr('step3Err','step3ErrMsg','Incorrect PIN. Please try again.');
+    [0,1,2,3,4,5].forEach(i => { document.getElementById('p'+i).value=''; });
+    document.getElementById('p0').focus();
+    return;
+  }
+
+  hideErr('step3Err');
+  goToStep(4);
+}
+
+// ---- Password Strength ----
+function checkStrength(val) {
+  const fill  = document.getElementById('strengthFill');
+  const label = document.getElementById('strengthLabel');
+  let score = 0;
+  if (val.length >= 8)  score++;
+  if (val.length >= 12) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+
+  const levels = [
+    { pct:'20%', color:'#ef4444', text:'Very Weak' },
+    { pct:'40%', color:'#f59e0b', text:'Weak' },
+    { pct:'60%', color:'#eab308', text:'Fair' },
+    { pct:'80%', color:'#10b981', text:'Strong' },
+    { pct:'100%',color:'#059669', text:'Very Strong ✅' },
+  ];
+  const lvl = levels[Math.max(0, score-1)] || levels[0];
+  fill.style.width      = val ? lvl.pct : '0';
+  fill.style.background = lvl.color;
+  label.textContent     = val ? lvl.text : '';
+  label.style.color     = lvl.color;
+}
+
+// ---- RESET STEP 4: Set New Password ----
+function setNewPassword() {
+  const p1 = document.getElementById('newPass1').value;
+  const p2 = document.getElementById('newPass2').value;
+
+  if (!p1 || p1.length < 8) {
+    showErr('step4Err','step4ErrMsg','Password must be at least 8 characters.');
+    return;
+  }
+  if (p1 !== p2) {
+    showErr('step4Err','step4ErrMsg','Passwords do not match.');
+    return;
+  }
+
+  // Save new password
+  localStorage.setItem('ix_admin_pass', p1);
+  sessionStorage.removeItem('infranetix_admin_auth');
+  resetPIN = ''; resetPINTime = 0;
+  hideErr('step4Err');
+  goToStep(5);
+}
+
+// ---- Setup Security Question (first time) ----
+function saveSecurityQuestion() {
+  const q   = document.getElementById('secQuestion').value;
+  const ans = document.getElementById('secAnswerSetup').value.trim();
+  const pwd = document.getElementById('confirmPassSetup').value;
+  const err = document.getElementById('setupSecErr');
+  const ok  = document.getElementById('setupSecOk');
+
+  if (!q)   { showErr('setupSecErr','setupSecErrMsg','Please select a security question.'); return; }
+  if (!ans) { showErr('setupSecErr','setupSecErrMsg','Please enter your answer.'); return; }
+  if (!pwd) { showErr('setupSecErr','setupSecErrMsg','Please confirm with current password.'); return; }
+
+  const creds = getAdminCreds();
+  if (pwd !== creds.password) {
+    showErr('setupSecErr','setupSecErrMsg','Current password is incorrect.');
+    return;
+  }
+
+  localStorage.setItem('ix_sec_question', q);
+  localStorage.setItem('ix_sec_answer',   ans);
+  err.classList.remove('show');
+  ok.style.display = 'flex';
+  setTimeout(() => { ok.style.display='none'; switchTab('login'); }, 2500);
+}
+
+// ---- Error helpers ----
+function showErr(divId, msgId, text) {
+  const d = document.getElementById(divId);
+  const m = document.getElementById(msgId);
+  if (d) d.classList.add('show');
+  if (m) m.textContent = text;
+}
+function hideErr(divId) {
+  const d = document.getElementById(divId);
+  if (d) d.classList.remove('show');
+}
+
+/* Also allow changing password from dashboard Settings.
+   Dashboard reads/writes: localStorage ix_admin_pass */
+</script>
+</body>
+</html>

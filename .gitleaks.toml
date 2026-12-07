@@ -1,0 +1,50 @@
+# ============================================================
+# INFRANETIX SOLUTIONS — Gitleaks Configuration
+# Prevents secrets from being committed to repository
+# ============================================================
+
+title = "INFRANETIX Gitleaks Config"
+
+[extend]
+useDefault = true
+
+# ---- Custom rules for INFRANETIX ----
+[[rules]]
+id          = "infranetix-admin-password"
+description = "Hardcoded admin password"
+regex       = '''(?i)(admin_pass|adminpass|admin_password)\s*[=:]\s*['"][^'"]{4,}['"]'''
+tags        = ["secret", "password"]
+
+[[rules]]
+id          = "formsubmit-email"
+description = "Admin email in source (acceptable — not a secret)"
+regex       = '''deenanathyadav486@gmail\.com'''
+tags        = ["info"]
+[rules.allowlist]
+  description = "Allow admin email in form files"
+  files       = ["quote.html", "support.html", "contact.html", "cctv.html"]
+
+[[rules]]
+id          = "google-sheets-url"
+description = "Google Apps Script URL exposed"
+regex       = '''https://script\.google\.com/macros/s/[A-Za-z0-9_-]{20,}/exec'''
+tags        = ["secret", "api"]
+
+[[rules]]
+id          = "netlify-token"
+description = "Netlify auth token"
+regex       = '''(?i)netlify[_\-]?(auth[_\-]?)?token\s*[=:]\s*['"][A-Za-z0-9_\-]{20,}['"]'''
+tags        = ["secret", "token"]
+
+# ---- Global allowlist ----
+[allowlist]
+description = "Global allowlist"
+paths       = [
+  ".gitleaks.toml",
+  "README.md",
+  "admin/google-apps-script.js"
+]
+regexes     = [
+  '''infranetix@2024''',
+  '''YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'''
+]

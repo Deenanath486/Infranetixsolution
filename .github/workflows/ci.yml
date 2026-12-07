@@ -1,21 +1,21 @@
 # ============================================================
 # INFRANETIX SOLUTIONS — GitHub Actions CI Pipeline
-# Covers: Secret Scanning, HTML Lint, Lighthouse, Link Check,
-#         Trivy FS Scan, Deploy Preview
+# Flow: develop → CI pass → auto merge to main → deploy
 # ============================================================
 
 name: CI Pipeline
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, develop ]
 
 permissions:
-  contents: read
+  contents: write
   security-events: write
   actions: read
+  pull-requests: write
 
 jobs:
 
@@ -471,3 +471,84 @@ jobs:
           else
             echo "✅ All critical jobs passed!"
           fi
+
+# ============================================================
+# JOB 9 — AUTO MERGE develop → main (only if ALL jobs pass)
+# ============================================================
+  auto-merge-to-main:
+    name: 🚀 Auto Merge develop → main
+    runs-on: ubuntu-latest
+    needs:
+      - secret-scan
+      - html-validate
+      - js-lint
+      - file-integrity
+      - trivy-scan
+      - lighthouse
+      - link-check
+    # Only run on develop branch push, only if ALL jobs succeeded
+    if: |
+      github.ref == 'refs/heads/develop' &&
+      needs.secret-scan.result    == 'success' &&
+      needs.html-validate.result  == 'success' &&
+      needs.js-lint.result        == 'success' &&
+      needs.file-integrity.result == 'success' &&
+      needs.trivy-scan.result     == 'success' &&
+      needs.lighthouse.result     == 'success' &&
+      needs.link-check.result     == 'success'
+    steps:
+
+      - name: Checkout develop
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git
+        run: |
+          git config user.name  "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+
+      - name: Merge develop into main
+        run: |
+          echo "✅ All CI jobs passed on develop!"
+          echo "🚀 Merging develop → main..."
+
+          git fetch origin main
+          git checkout main
+          git merge develop \
+            --no-ff \
+            --message "🤖 Auto-merge: develop → main [CI passed]
+
+          All 8 CI jobs passed:
+          ✅ Secret Scanning (Gitleaks)
+          ✅ HTML Validation
+          ✅ JavaScript Lint
+          ✅ File Integrity Check
+          ✅ Trivy Security Scan
+          ✅ Lighthouse Performance
+          ✅ Broken Link Check
+          ✅ Pipeline Summary
+
+          Triggered by: ${{ github.actor }}
+          Commit: ${{ github.sha }}
+          Time: $(date)"
+
+          git push origin main
+          echo "✅ Successfully merged to main!"
+
+      - name: Post merge summary
+        run: |
+          echo "## 🚀 Auto Merge Complete!" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Step | Detail |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| From | \`develop\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| To | \`main\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Commit | \`${{ github.sha }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| By | ${{ github.actor }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Status | ✅ Merged successfully |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "🌐 **Live Site:** https://venerable-kangaroo-7c84c3.netlify.app" >> $GITHUB_STEP_SUMMARY
+
